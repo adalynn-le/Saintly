@@ -135,6 +135,8 @@ sunny
         <p class="par">Name your classroom and give it a description! This cannot be changed after the classroom is saved</p>
       <p class="par" style="margin-bottom: 0px; color: var(--text-variant)">Title:</p>
       <input style="margin-top: 0px;" type="text" id="classroomTitle" placeholder="Saintly Math Circle">
+      <p class="par" style="margin-bottom: 0px; color: var(--text-variant)">Display Name for This Classroom (you may change this at any time):</p>
+      <input style="margin-top: 0px" type="text" id="classroomName" placeholder="Ms. Jane Doe">
       <p class="par" style="margin-bottom: 0px; color: var(--text-variant)">Description (optional):</p>
       <textarea id="classroomDescription"></textarea> 
       </div>
@@ -226,7 +228,7 @@ sunny
        <span style="display: flex; flex-direction: column; align-content: center; justify-content: center; align-items: center; justify-items: center; width: 75%">
         <p class="par" style="color: var(--text-variant)">Your Join Code (accescible at any time)</p>
         <span class="howworkcard" style="width: 50%; justify-items: center; justify-content: center; text-justify: center;">
-          <p style="justify-self: center; text-justify: center; color: var(--primary-color); font-size: 30px">2643</p>
+          <p style="justify-self: center; text-justify: center; color: var(--primary-color); font-size: 30px" id="joinCode">2643</p>
         </span>
        </span> 
       </div>
@@ -235,6 +237,7 @@ sunny
       <button style="margin: 0px; display: none" class="start-practice" id="back">Back</button>
       <button style="margin: 0px" class="start-practice next" id="next">Next</button>
       <button style="margin: 0px; display: none" class="start-practice next" id="submit">Create this Classroom!</button>
+      <a class="start-practice next" style="margin: 0px; display: none" href="classroom-dashboard.html" id="classroomDashboard">See Your Dashboard</a>
     </span>
    </span>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
