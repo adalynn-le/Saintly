@@ -1,11 +1,8 @@
 const toggleBrightness = document.getElementById("brightness");
 let colorMode = "light";
 let colorModeTrue = localStorage.getItem("colorMode");
-console.log(colorModeTrue);
 if (colorModeTrue !== false) {
-  console.log("setting color mode");
   colorMode = colorModeTrue;
-  console.log(colorModeTrue);
   if (colorMode === "dark") {
     colorMode = "dark";
     document.documentElement.style.colorScheme = "dark";
@@ -63,7 +60,6 @@ toggleBrightness.addEventListener("click", function () {
     toggleBrightness.textContent = "sunny";
     localStorage.setItem("colorMode", colorMode);
   }
-  console.log(localStorage.getItem("colorMode"));
 });
 const helpPannel = document.getElementById("helpPannel");
 const { createClient } = window.supabase;
@@ -141,9 +137,7 @@ async function loadUserStats(userId) {
   }
 
   if (profile) {
-    console.log(profile);
     let userProfile = profile[0];
-    console.log(userProfile.username);
     document.getElementById("username-display").innerHTML =
       userProfile.username;
     document.getElementById("btn-dashboard").innerHTML = userProfile.username;
@@ -151,7 +145,6 @@ async function loadUserStats(userId) {
 }
 const loginBtn = document.getElementById("btn-login");
 loginBtn.addEventListener("click", async () => {
-  console.log("clicked");
   const email = document.getElementById("login-email").value.trim();
   const password = document.getElementById("login-password").value;
   if (!email || !password) {
@@ -174,18 +167,13 @@ loginBtn.addEventListener("click", async () => {
   document.getElementById("accountPannel").style.display = "none";
   document.getElementById("overlay").style.display = "none";
   accountTrue = false;
-  // 3. Pull their ELO data out of the database (Step 2 below)
   await loadUserStats(data.user.id);
-
-  // Reset button state
   loginBtn.disabled = false;
 });
 const logoutBtn = document.getElementById("btn-logout");
 
 logoutBtn.addEventListener("click", async () => {
   document.getElementById("login").style.display = "block";
-  // 1. Call Supabase to clear the secure cloud session
-  console.log("logging out");
   const { error } = await supabase.auth.signOut();
 
   if (error) {
@@ -267,7 +255,6 @@ document.getElementById("btn-signup").addEventListener("click", async () => {
     return;
   }
 });
-console.log(supabase);
 
 supabase.auth.onAuthStateChange(async (event, session) => {
   const accountBtn = document.getElementById("accountBtn");
@@ -288,23 +275,15 @@ supabase.auth.onAuthStateChange(async (event, session) => {
     document
       .getElementById("onboardingModal")
       .children[1].classList.remove("hidden");
-    console.log(
-      "Secure adaptive practice session discovered for:",
-      session.user.email,
-    );
 
     // Toggle UI display blocks safely
     if (logoutBtn) logoutBtn.style.display = "block";
     if (login) login.style.display = "none";
-    console.log("login goes invisible");
     if (createAccount) createAccount.style.display = "none";
     if (deleteAccount) deleteAccount.style.display = "block";
     if (usernameDisplayModal) usernameDisplayModal.style.display = "block";
     await loadUserStats(session.user.id);
   } else {
-    console.log(
-      "No user session found. Reverting adaptive practice to Guest defaults.",
-    );
     if (typeof runDiagnostic === "function") runDiagnostic();
 
     if (logoutBtn) logoutBtn.style.display = "none";
@@ -437,7 +416,6 @@ document
   .querySelectorAll(".saintly-tag")
   .forEach((tag) => {
     tag.addEventListener("click", function () {
-      console.log("clicked");
       if (tag.classList.contains("saintly-tagOrange")) {
         tag.classList.remove("saintly-tagOrange");
         const index = format.indexOf(tag.innerHTML);
@@ -560,12 +538,16 @@ function createPayload(userId) {
     joinSetting: joinSetting,
     journalSetting: journalSetting,
     joinCode: generateJoinCode(),
+    description: document.getElementById("classroomDescription").value,
+    title: document.getElementById("classroomTitle").value,
   };
 }
 async function createClassroom(supabase, payload) {
   const { data, error } = await supabase
     .from("classrooms")
     .insert({
+      description: payload.description,
+      title: payload.title,
       administrators: payload.administrators,
       tags: payload.tags,
       joinSetting: payload.joinSetting,
@@ -578,7 +560,8 @@ async function createClassroom(supabase, payload) {
     console.log(data);
   }
   if (error) {
-    console.log(error.code);
+    console.log("Error Code:", error.code);
+    console.error("Error", error);
     return error.code;
   } else {
     return "Success!";
