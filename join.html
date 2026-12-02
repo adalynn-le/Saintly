@@ -216,28 +216,31 @@
     <main style="padding-top: 50px" id="main">
       <div id="overlay"></div>
       <h1 class="amc10title">Join a Classroom</h1>
-      <span class="howworkcard" style="width: 75%; align-self: center; justify-self: center; padding: 30px;">
-      <p style="color: red">Error</p>
+      <span class="howworkcard" style="width: 75%; align-self: center; justify-self: 
+      center; padding: 30px;">
+      <p style="color: red" id="error"></p>
         <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; justify-items: center; align-content: center"id="joinCodeDisplay">
         <p class="par">Enter your Join Code</p>
         <input style="width: 50%; text-align: center; text-justify: center; padding: 20px; font-size: 30px; color: var(--primary-color); border-radius: 20px; border-color: 2px solid; " id="joinCode">
-        <button class="start-practice">Join This Classroom</button>
+        <button class="start-practice" id="checkJoinCode">Join This Classroom</button>
       </div>
-      <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; justify-items: center; align-content: center" id="confirmationDisplay">
+      <div style="display: none; flex-direction: column; justify-content: center; align-items: center; justify-items: center; align-content: center" id="confirmationDisplay">
         <h3 class="amc10subtitle ittyBitty">Are you sure you want to join this classroom?</h3>
         <span style="display: flex; flex-direction: column; justify-items: center; justify-content: center; align-items: center; align-content: center; width: 75%"class="howworkcard">
-        <p class="par">Title</p>
-        <p class="par">Administrators</p>
-        <span style="display: flex; flex-direction: row; gap: 8px">
+        <p id="confirmationDisplayTitle" class="par">Title</p>
+        <p id="confirmationDisplayAdmin" class="par">Administrators</p>
+        <span id="tagContainer" style="display: flex; flex-direction: row; gap: 8px">
           <span class="saintly-tag">Tag</span>
           <span class="saintly-tag">Tag</span>
           <span class="saintly-tag">Tag</span>
         </span>
 </span>
-        <button class="start-practice">Join This Classroom</button>
+<p class="par">Please enter a display name:</p>
+<input id="displayNameClassroom">
+        <button id="joinThisClassroom"class="start-practice">Join This Classroom</button>
       </div>
-      <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; justify-items: center; align-content: center" id="finalDisplay">
-        <p class="par">You have Joined This Class!</p>
+      <div style="display: none; flex-direction: column; justify-content: center; align-items: center; justify-items: center; align-content: center" id="finalDisplay">
+        <p id="joinMessage" class="par">You have Joined This Class!</p>
         <a href="organization-admin/student dashboard.js" class="start-practice">Go to Classroom Dashboard</a>
       </div>
         

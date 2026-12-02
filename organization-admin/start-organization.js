@@ -552,7 +552,7 @@ async function createClassroom(supabase, payload) {
       tags: payload.tags,
       joinSetting: payload.joinSetting,
       journalSetting: payload.journalSetting,
-      joinCode: payload.joinCode,
+      join_code: payload.joinCode,
     })
     .select()
     .single();

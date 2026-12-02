@@ -127,6 +127,7 @@ helpBtn.addEventListener("click", function () {
 let courses = [];
 //-----------------------Authentication--------------------------
 async function loadClassroomStats(userId) {
+  console.log("Loading Classroom Stats");
   const { data: courseArray, error } = await supabase
     .from("classrooms")
     .select("*");
@@ -136,12 +137,9 @@ async function loadClassroomStats(userId) {
   }
   courses = [];
   courseArray.forEach((course) => {
-    if (
-      course.administrators.some((administrator) => administrator.id === userId)
-    ) {
-      courses.push(course);
-    }
+    courses.push(course);
   });
+  console.log(courses);
 }
 async function loadUserStats(userId) {
   const { data: profile, error } = await supabase
@@ -161,8 +159,6 @@ async function loadUserStats(userId) {
     document.getElementById("username-display").innerHTML =
       userProfile.username;
     document.getElementById("btn-dashboard").innerHTML = userProfile.username;
-    document.getElementById("cardsViewTitle").innerHTML =
-      `Welcome ${userProfile.username}`;
   }
 }
 const loginBtn = document.getElementById("btn-login");
@@ -289,8 +285,6 @@ supabase.auth.onAuthStateChange(async (event, session) => {
   const deleteAccount = document.getElementById("btn-delete-account");
   const usernameDisplayModal = document.getElementById("btn-dashboard");
   if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
-    document.getElementById("cardsView").style.display = "block";
-    document.getElementById("dashboardView").style.display = "none";
     console.log(
       "Secure adaptive practice session discovered for:",
       session.user.email,
@@ -303,7 +297,6 @@ supabase.auth.onAuthStateChange(async (event, session) => {
     if (usernameDisplayModal) usernameDisplayModal.style.display = "block";
     await loadUserStats(session.user.id);
     await loadClassroomStats(session.user.id);
-    loadClassroomCards();
   } else {
     console.log(
       "No user session found. Reverting adaptive practice to Guest defaults.",
@@ -340,4 +333,119 @@ if (resetBtn) {
       alert("Check your inbox! A secure password reset link has been sent.");
     }
   });
+}
+document.getElementById("error").innerHTML = "";
+document.getElementById("checkJoinCode").addEventListener("click", function () {
+  let joinCourseIndex = courses.findIndex(
+    (course) => course.join_code == document.getElementById("joinCode").value,
+  );
+  if (joinCourseIndex == -1) {
+    document.getElementById("error").innerHTML =
+      "Invalid Join Code, Please Try Again";
+  } else {
+    document.getElementById("error").innerHTML = "";
+    showConfirmationPannel(courses[joinCourseIndex]);
+  }
+});
+function showConfirmationPannel(course) {
+  document.getElementById("confirmationDisplay").style.display = "flex";
+  document.getElementById("joinCodeDisplay").style.display = "none";
+  document.getElementById("confirmationDisplayTitle").innerHTML = course.title;
+  document.getElementById("confirmationDisplayAdmin").innerHTML =
+    `<p class="par">Administrators:</p>`;
+  course.administrators.forEach((administrator) => {
+    const adminDesc = document.createElement("p");
+    adminDesc.classList = "par";
+    adminDesc.innerHTML = administrator.name;
+    document.getElementById("confirmationDisplayAdmin").appendChild(adminDesc);
+  });
+  document.getElementById("tagContainer").innerHTML = "";
+  course.tags.forEach((tag) => {
+    const tagSpan = document.createElement("span");
+    tagSpan.classList = "saintly-tag";
+    tagSpan.innerHTML = tag;
+    document.getElementById("tagContainer").appendChild(tagSpan);
+  });
+  document
+    .getElementById("joinThisClassroom")
+    .addEventListener("click", async function () {
+      if (document.getElementById("displayNameClassroom").value == "") {
+        document.getElementById("error").innerHTML =
+          "Please enter a display name";
+      } else {
+        if (
+          course.students.findIndex(
+            (student) =>
+              student.name ===
+              document.getElementById("displayNameClassroom").value,
+          ) !== -1
+        ) {
+          document.getElementById("error").innerHTML = "Display Name Taken";
+        } else {
+          const {
+            data: { session },
+            error: sessionError,
+          } = await supabase.auth.getSession();
+
+          if (session && !sessionError) {
+            if (
+              course.students.findIndex(
+                (student) => student.id == session.user.id,
+              ) !== -1
+            ) {
+              document.getElementById("error").innerHTML =
+                "Already Enrolled in This Classroom";
+            } else {
+              if (course.joinSetting == `Join Code Only`) {
+                const { data, error } = await supabase.rpc(
+                  "append_student_to_classroom",
+                  {
+                    row_id: course.id,
+                    new_student: {
+                      name: document.getElementById("displayNameClassroom")
+                        .value,
+                      id: session.user.id,
+                      accuracy: 0,
+                      completion: 0,
+                      tags: [],
+                    },
+                  },
+                );
+                if (error) {
+                  console.error(error);
+                }
+                document.getElementById("confirmationDisplay").style.display =
+                  "none";
+                document.getElementById("finalDisplay").style.display = "flex";
+                document.getElementById("error").innerHTML = "";
+              } else {
+                const { data, error } = await supabase.rpc(
+                  "append_student_to_classroom",
+                  {
+                    row_id: course.id,
+                    new_student: {
+                      name: document.getElementById("displayNameClassroom")
+                        .value,
+                      id: session.user.id,
+                      accuracy: 0,
+                      completion: 0,
+                      tags: ["pending"],
+                    },
+                  },
+                );
+                if (error) {
+                  console.error(error);
+                }
+                document.getElementById("confirmationDisplay").style.display =
+                  "none";
+                document.getElementById("finalDisplay").style.display = "flex";
+                document.getElementById("error").innerHTML = "";
+                document.getElementById("joinMessage").innerHTML =
+                  "Your request to join this classroom has been submitted. Please wait for your administrator to approve this request.";
+              }
+            }
+          }
+        }
+      }
+    });
 }
