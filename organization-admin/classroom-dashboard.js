@@ -404,7 +404,10 @@ function showDashboardView(course) {
     `${course.students.length} students • ${getAverageCompletion(course.students)}% Average Completion • ${getUpcomingAssignments(course.assignments).length} Upcoming Assignments`;
   document.getElementById("dashboardDescription").innerHTML =
     course.description;
+  document.getElementById("joinCodeDisplay").innerHTML =
+    "Join Code: " + course.join_code;
   loadAssignmentsDisplay(course.assignments);
+  loadStudentsDisplay(course.students);
 }
 function getUpcomingAssignments(assignments) {
   const upcomingAssignments = [];
@@ -461,7 +464,7 @@ display: flex;
       dashboardAssignmentTitles.appendChild(assignmentTitle);
       const assignmentCompletion = document.createElement("par");
       assignmentCompletion.classList = "par";
-      assignmentCompletion.innerHTML = `${assignment.avgCompletion * 100}%`;
+      assignmentCompletion.innerHTML = `${assignment.completion * 100}%`;
       dashboardAssignmentCompletion.appendChild(assignmentCompletion);
       const assignmentDate = document.createElement("par");
       assignmentDate.classList = "par";
@@ -478,4 +481,79 @@ function formatDate(date) {
     day: "2-digit",
   }).format(dateObj);
   return formattedDate;
+}
+function loadStudentsDisplay(students) {
+  document.getElementById("studentsContainer").innerHTML = "";
+  students.forEach((student) => {
+    if (student.tags.length > 0) {
+      const studentCard = document.createElement("div");
+      studentCard.style.cssText = `display: grid; grid-template-columns: repeat(15, 1fr); width: fit-content grid-template-rows: repeat(3, 1fr);column-gap: 20px; `;
+      const icon = document.createElement("span");
+      icon.classList = "material-symbols-outlined";
+      ((icon.style.cssText =
+        "grid-column: 1/2; grid-row: 1/4; font-size: 50px; color: var(--text-color) !important;"),
+        (icon.innerHTML = "account_circle"));
+      studentCard.appendChild(icon);
+      const studentName = document.createElement("span");
+      studentName.style.cssText =
+        "grid-column: 2/5; grid-row: 1/2; font-size: 20px; color: var(--text-color); font-weight: 400; text-wrap: nowrap; text-justify: left; ";
+      studentName.innerHTML = student.name;
+      studentCard.appendChild(studentName);
+      const studentDescription = document.createElement("span");
+      studentDescription.style.cssText =
+        "grid-column: 2/15; grid-row: 2/3; font-size: 15px; color: var(--text-variant-light); font-weight: 300; text-wrap: nowrap; text-justify: left";
+      studentDescription.innerHTML = `${student.completion}% Completion • ${student.accuracy}% Accuracy`;
+      studentCard.appendChild(studentDescription);
+      const studentTags = document.createElement("span");
+      studentTags.style.cssText =
+        "grid-column: 2/15; grid-row: 3/4; display: flex; flex-direction: row; gap: 5px; align-content: left";
+      student.tags.forEach((tag) => {
+        const tagSpan = document.createElement("span");
+        tagSpan.classList = "saintly-tagOrange";
+        tagSpan.innerHTML = tag;
+        studentTags.appendChild(tagSpan);
+        tagSpan.style.padding = "1px 7px";
+        tagSpan.style.fontSize = "12px";
+      });
+      studentCard.appendChild(studentTags);
+      document.getElementById("studentsContainer").appendChild(studentCard);
+    } else {
+      const studentCard = document.createElement("div");
+      studentCard.style.cssText = `display: grid; grid-template-columns: repeat(15, 1fr); width: fit-content grid-template-rows: repeat(3, 1fr);column-gap: 20px; `;
+      const icon = document.createElement("span");
+      icon.classList = "material-symbols-outlined";
+      ((icon.style.cssText =
+        "grid-column: 1/2; grid-row: 1/4; font-size: 50px; color: var(--text-color) !important;"),
+        (icon.innerHTML = "account_circle"));
+      studentCard.appendChild(icon);
+      const studentName = document.createElement("span");
+      studentName.style.cssText =
+        "grid-column: 2/5; grid-row: 1/2; font-size: 20px; color: var(--text-color); font-weight: 400; text-wrap: nowrap; text-justify: left; ";
+      studentName.innerHTML = student.name;
+      studentCard.appendChild(studentName);
+      const studentDescription = document.createElement("span");
+      studentDescription.style.cssText =
+        "grid-column: 2/15; grid-row: 2/3; font-size: 15px; color: var(--text-variant-light); font-weight: 300; text-wrap: nowrap; text-justify: left";
+      studentDescription.innerHTML = `${student.completion}% Completion • ${student.accuracy}% Accuracy`;
+      studentCard.appendChild(studentDescription);
+      const studentTags = document.createElement("span");
+      studentTags.style.cssText =
+        "grid-column: 2/15; grid-row: 3/4; display: flex; flex-direction: row; gap: 5px; align-content: left";
+      student.tags.forEach((tag) => {
+        const tagSpan = document.createElement("span");
+        tagSpan.classList = "saintly-tagOrange";
+        tagSpan.innerHTML = tag;
+        studentTags.appendChild(tagSpan);
+      });
+      studentCard.appendChild(studentTags);
+      document.getElementById("studentsContainer").appendChild(studentCard);
+    }
+  });
+  if (students.length === 0) {
+    document.getElementById("studentsContainer").innerHTML =
+      `<p class="par" style="grid-column: 1/10; text-align: center;margin-top: 50px; color: var(--text-variant-light); font-size: 30px">No Students`;
+  }
+  if (students.some((student) => student.tags.includes("pending"))) {
+    document.getElementById("warning").style.display = "inline-block";
+  }
 }
