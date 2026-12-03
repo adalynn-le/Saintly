@@ -1,3 +1,23 @@
+const routes = [
+  [/^\/$/, cardsView],
+  [/^\/classrooms\/([\w-]+)$/, analyticsView],
+  [/^\/newAssignment\/([\w-]+)$/, newAssignment],
+];
+
+function render() {
+  const path = location.hash.slice(1) || "/";
+  for (const [re, view] of routes) {
+    const m = path.match(re);
+    if (m) return view(...m.slice(1));
+  }
+  cardsView();
+}
+function go(path) {
+  history.pushState({}, "", "#" + path);
+  render();
+}
+addEventListener("popstate", render);
+addEventListener("hashchange", render);
 const toggleBrightness = document.getElementById("brightness");
 let colorMode = "light";
 let colorModeTrue = localStorage.getItem("colorMode");
@@ -288,8 +308,6 @@ supabase.auth.onAuthStateChange(async (event, session) => {
   const deleteAccount = document.getElementById("btn-delete-account");
   const usernameDisplayModal = document.getElementById("btn-dashboard");
   if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
-    document.getElementById("cardsView").style.display = "block";
-    document.getElementById("dashboardView").style.display = "none";
     console.log(
       "Secure adaptive practice session discovered for:",
       session.user.email,
@@ -302,6 +320,7 @@ supabase.auth.onAuthStateChange(async (event, session) => {
     if (usernameDisplayModal) usernameDisplayModal.style.display = "block";
     await loadUserStats(session.user.id);
     await loadClassroomStats(session.user.id);
+    resolveReady();
     loadClassroomCards();
   } else {
     console.log(
@@ -372,7 +391,7 @@ function loadClassroomCards() {
       card.appendChild(cardDescription);
     }
     card.addEventListener("click", function () {
-      showDashboardView(course);
+      go("/classrooms/" + course.id);
     });
   });
 }
@@ -557,3 +576,57 @@ function loadStudentsDisplay(students) {
     document.getElementById("warning").style.display = "inline-block";
   }
 }
+let resolveReady;
+const ready = new Promise((r) => (resolveReady = r));
+function newAssignment(id) {
+  console.log("new assignment view");
+  showView("newAssignment");
+  const course = courses.find((c) => String(c.id) === id);
+  if (!course) return go("/");
+}
+function analyticsView(id) {
+  showView("dashboard");
+
+  ready.then(() => {
+    const course = courses.find((c) => String(c.id) === id);
+    if (!course) return go("/");
+
+    document.getElementById("dashboardTitle").innerHTML = course.title;
+    document.getElementById("dashboardTagsContainer").innerHTML = "";
+    (course.tags || []).forEach((tag) => {
+      const s = document.createElement("span");
+      s.className = "saintly-tag";
+      s.textContent = tag;
+      document.getElementById("dashboardTagsContainer").appendChild(s);
+    });
+
+    document.getElementById("dashboardDetails").innerHTML =
+      `${course.students.length} students • ${getAverageCompletion(course.students)}% Average Completion • ${getUpcomingAssignments(course.assignments).length} Upcoming Assignments`;
+
+    document.getElementById("dashboardDescription").innerHTML =
+      course.description;
+    document.getElementById("joinCodeDisplay").innerHTML =
+      "Join Code: " + course.join_code;
+
+    loadAssignmentsDisplay(course.assignments);
+    loadStudentsDisplay(course.students);
+    document
+      .getElementById("createAssignment")
+      .addEventListener("click", function () {
+        go("/newAssignment/" + course.id);
+      });
+  });
+}
+function cardsView() {
+  showView("cards");
+  ready.then(loadClassroomCards);
+}
+function showView(name) {
+  document.getElementById("cardsView").style.display =
+    name === "cards" ? "block" : "none";
+  document.getElementById("dashboardView").style.display =
+    name === "dashboard" ? "block" : "none";
+  document.getElementById("newAssignmentView").style.display =
+    name === "newAssignment" ? "block" : "none";
+}
+render();
