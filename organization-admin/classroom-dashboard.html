@@ -1,667 +1,763 @@
-<!doctype html>
-<html>
-  <head>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-N3X50VWZM2"
-    ></script>
-    <script
-      src="https://t.contentsquare.net/uxa/cb77e0fd80dbf.js"
-      defer
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-N3X50VWZM2");
-    </script>
-    <link rel="stylesheet" href="/style.css" />
-    <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="a free program built to make Olympiads, competitions, and learning accessible to all students. Free, high-quality content in the form of real AMC 10/12 practice problems and comprehensive solutions written by students, for students. Try it out to feel a kind of learning so good it feels saintly"
-    />
-    <meta
-      name="keywords"
-      content="AMC 10 practice, AMC 10 prep, AMC 12 prep, AMC 12 practice, competition math problems, free math olympiad prep, free amc10 prep with adaptive practice, AMC solutions, high school math competitions"
-    />
-    <title>
-      Saintly | Accessible Competition Math Prep by Students for Students
-    </title>
-    <meta
-      property="og:title"
-      content="Saintly | Accessible Competition Math Prep by Students for Students"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://saintlymath.com" />
-    <meta
-      property="og:image"
-      content="https://adalynn-le.github.io/Saintly/opengraph6.png"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      property="og:description"
-      content="a free program built to make Olympiads, competitions, and learning accessible to all students. Free, high-quality content in the form of 
-    real AMC 10/12 practice problems and comprehensive solutions written by students, for students. Try it out to feel a kind of learning so good it feels saintly"
-    />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-
-    <!-- Math rendering -->
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=National+Park:wght@200..800&family=Noto+Serif+Display:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&&display=swapicon_names=stars"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&&display=swapicon_names=ads_click,book,calendar_today,check,check_box_outline_blank,close_small,handshake,lab_profile,local_fire_department,playlist_add_check,send,star,sunny,update,volunteer_activism"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  </head>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "Saintly Math",
-      "url": "saintlymath.com",
-      "description": "Free AMC 10 and AMC 12 prep",
-      "sameAs": []
-    }
-  </script>
-  <script>
-    window.addEventListener("load", function () {
-      const loader = document.getElementById("loader");
-      loader.style.opacity = "0";
-      setTimeout(() => {
-        loader.style.display = "none";
-        document.body.style.overflow = "";
-      }, 300);
-    });
-  </script>
-  <script>
-    window.formspree =
-      window.formspree ||
-      function () {
-        (formspree.q = formspree.q || []).push(arguments);
-      };
-    formspree("initForm", {
-      formElement: "#contact-form",
-      formId: "contact-form",
-    });
-  </script>
-  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
-  <body>
-    <h1 style="display: none">
-      free amc 10 prep accescible adaptive practice competition math prep
-    </h1>
-    <div
-      id="loader"
-      style="
-        position: fixed;
-        inset: 0;
-        background: rgb(255, 255, 255);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 99999;
-        transition: opacity 0.4s ease;
-      "
-    >
-      <p
-        style="
-          font-family: &quot;Instrument Serif&quot;, serif;
-          font-size: 48px;
-          color: #77a4ff;
-          font-style: italic;
-        "
-      >
-        Saintly
-      </p>
-    </div>
-    <nav id="sidebarPlaceholder"></nav>
-    <script type="module" src="subfolder-sidebar.js"></script>
-    <div id="top-bar">
-      <div class="aContainer">
-        <a href="/index.html" class="top-text">Home</a>
-      </div>
-      <div class="center-align">
-        <button class="topBtn" onclick="window.location.href = 'index.html'">
-          <img
-            alt="full Saintly Logo"
-            class="fullLogo"
-            src="/images/fullLogo.png"
+      <!doctype html>
+      <html>
+        <head>
+          <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
           />
-        </button>
-      </div>
-      <div class="right-align">
-        <span
-          class="material-symbols-outlined airplane helpButton"
-          id="helpButton"
-        >
-          send
-        </span>
-        <span
-          onclick="window.location.href = 'volunteer.html'"
-          class="material-symbols-outlined volunteerButton"
-        >
-          volunteer_activism
-        </span>
-        <span
-          class="material-symbols-outlined volunteerButton brightness"
-          id="brightness"
-        >
-          sunny
-        </span>
-        <a
-          href="https://discord.gg/SuAvtn7595"
-          style="justify-self: flex-end"
-          class="start-practice hover"
-          id="joindiscord"
-          >Join Our Discord!</a
-        >
-        <button
-          id="accountBtn"
-          style="
-            height: 34px;
-            display: inline-flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            color: #88b0ff;
-            font-family: &quot;National Park&quot;, sans-serif;
-            padding: 0 12px;
-            margin: 0 5px;
-            cursor: pointer;
-            width: auto !important;
-            max-width: fit-content !important;
-          "
-          class="start-practice hover"
-        >
-          <span
-            class="material-symbols-outlined"
+          <!-- Google tag (gtag.js) -->
+          <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-N3X50VWZM2"
+          ></script>
+          <script
+            src="https://t.contentsquare.net/uxa/cb77e0fd80dbf.js"
+            defer
+          ></script>
+          <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-N3X50VWZM2");
+          </script>
+          <link rel="stylesheet" href="/style.css" />
+          <meta charset="UTF-8" />
+          <meta
+            name="description"
+            content="a free program built to make Olympiads, competitions, and learning accessible to all students. Free, high-quality content in the form of real AMC 10/12 practice problems and comprehensive solutions written by students, for students. Try it out to feel a kind of learning so good it feels saintly"
+          />
+          <meta
+            name="keywords"
+            content="AMC 10 practice, AMC 10 prep, AMC 12 prep, AMC 12 practice, competition math problems, free math olympiad prep, free amc10 prep with adaptive practice, AMC solutions, high school math competitions"
+          />
+          <title>
+            Saintly | Accessible Competition Math Prep by Students for Students
+          </title>
+          <meta
+            property="og:title"
+            content="Saintly | Accessible Competition Math Prep by Students for Students"
+          />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content="https://saintlymath.com" />
+          <meta
+            property="og:image"
+            content="https://adalynn-le.github.io/Saintly/opengraph6.png"
+          />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta
+            property="og:description"
+            content="a free program built to make Olympiads, competitions, and learning accessible to all students. Free, high-quality content in the form of 
+          real AMC 10/12 practice problems and comprehensive solutions written by students, for students. Try it out to feel a kind of learning so good it feels saintly"
+          />
+          <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+          <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+          <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+
+          <!-- Math rendering -->
+          <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=National+Park:wght@200..800&family=Noto+Serif+Display:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet"
+          />
+
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&&display=swapicon_names=stars"
+          />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&&display=swapicon_names=ads_click,book,calendar_today,check,check_box_outline_blank,close_small,handshake,lab_profile,local_fire_department,playlist_add_check,send,star,sunny,update,volunteer_activism"
+          />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        </head>
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "Saintly Math",
+            "url": "saintlymath.com",
+            "description": "Free AMC 10 and AMC 12 prep",
+            "sameAs": []
+          }
+        </script>
+        <script>
+          window.addEventListener("load", function () {
+            const loader = document.getElementById("loader");
+            loader.style.opacity = "0";
+            setTimeout(() => {
+              loader.style.display = "none";
+              document.body.style.overflow = "";
+            }, 300);
+          });
+        </script>
+        <script>
+          window.formspree =
+            window.formspree ||
+            function () {
+              (formspree.q = formspree.q || []).push(arguments);
+            };
+          formspree("initForm", {
+            formElement: "#contact-form",
+            formId: "contact-form",
+          });
+        </script>
+        <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+        <body>
+          <h1 style="display: none">
+            free amc 10 prep accescible adaptive practice competition math prep
+          </h1>
+          <div
+            id="loader"
             style="
-              margin: 0;
-              font-size: 20px;
-              display: inline-flex;
+              position: fixed;
+              inset: 0;
+              background: rgb(255, 255, 255);
+              display: flex;
               align-items: center;
               justify-content: center;
-              color: #88b0ff;
+              z-index: 99999;
+              transition: opacity 0.4s ease;
             "
           >
-            account_circle
-          </span>
-          <span style="white-space: nowrap" id="username-display">Log In</span>
-        </button>
-      </div>
-    </div>
-
-    <main style="padding-top: 50px" id="main">
-      <div id="overlay"></div>
-      <div id="cardsView" style="display: none">
-        <h1 id="cardsViewTitle" class="amc10title">Welcome User-Admin</h1>
-        <h2 class="amc10subtitle">Your Classsrooms</h2>
-        <span
-          id="classroomsCardsContainer"
-          style="display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap"
-        >
-          <span class="howworkcard" style="flex: 25%; max-width: 25%">
-            <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
-              Classroom Title
-            </h3>
-            <span
+            <p
               style="
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-                margin-top: 0px;
-                margin-bottom: 0px;
+                font-family: &quot;Instrument Serif&quot;, serif;
+                font-size: 48px;
+                color: #77a4ff;
+                font-style: italic;
               "
             >
-              <p class="par">18 students</p>
-              <p class="par">25% Assginment Completion</p>
-            </span>
-            <hr class="hrcard" />
-            <p class="par">
-              The quick brown fox jumped over the lazy dog. The quick brown fox
-              jumped over the lazy dog. The quick brown fox jumped over the lazy
-              dog.
+              Saintly
             </p>
-          </span>
-          <span class="howworkcard" style="flex: 25%; max-width: 25%">
-            <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
-              Classroom Title
-            </h3>
-            <span
-              style="
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-                margin-top: 0px;
-                margin-bottom: 0px;
-              "
-            >
-              <p class="par">18 students</p>
-              <p class="par">25% Assginment Completion</p>
-            </span>
-            <hr class="hrcard" />
-            <p class="par">
-              The quick brown fox jumped over the lazy dog. The quick brown fox
-              jumped over the lazy dog. The quick brown fox jumped over the lazy
-              dog.
-            </p>
-          </span>
-          <span class="howworkcard" style="flex: 25%; max-width: 25%">
-            <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
-              Classroom Title
-            </h3>
-            <span
-              style="
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-                margin-top: 0px;
-                margin-bottom: 0px;
-              "
-            >
-              <p class="par">18 students</p>
-              <p class="par">25% Assginment Completion</p>
-            </span>
-            <hr class="hrcard" />
-            <p class="par">
-              The quick brown fox jumped over the lazy dog. The quick brown fox
-              jumped over the lazy dog. The quick brown fox jumped over the lazy
-              dog.
-            </p>
-          </span>
-          <span class="howworkcard" style="flex: 25%; max-width: 25%">
-            <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
-              Classroom Title
-            </h3>
-            <span
-              style="
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-                margin-top: 0px;
-                margin-bottom: 0px;
-              "
-            >
-              <p class="par">18 students</p>
-              <p class="par">25% Assginment Completion</p>
-            </span>
-            <hr class="hrcard" />
-            <p class="par">
-              The quick brown fox jumped over the lazy dog. The quick brown fox
-              jumped over the lazy dog. The quick brown fox jumped over the lazy
-              dog.
-            </p>
-          </span>
-        </span>
-      </div>
-      <div id="dashboardView">
-        <div style="position: relative; min-height: 50dvh">
-          <span
-            stye="display: flex; flex-direction: row; align-content: center; gap: 30px"
-          >
-            <h1 class="amc10title" id="dashboardTitle">Classroom</h1>
-            <span id="dashboardTagsContainer" style="display: flex; flex-direction: row; gap: 5px">
-              <span class="saintly-tag">School Classroom</span>
-              <span class="saintly-tag">Math Club</span>
-            </span>
-          </span>
-
-          <p id="dashboardDetails" style="font-size: 20px">
-            18 students • 30% Average Completion • 15 Upcoming Assignments
-          </p>
-          <p id="joinCodeDisplay" style="font-size: 20px; color: var(--primary-color)">
-            Join
-          </p>
-          <span style="display: none; border-radius: 20px; border: 2px solid var(--accent-color); border-color: var(--accent-color); width: 75%; padding: 17px;"id="warning">
-            <h3 style="margin-bottom: 5px" class="amc10subtitle ittyBitty">
-              You Have One Pending Student
-            </h3>
-            <button class="start-practice-orange">See Student Dashboard</button>
-          </span>
-          <p id="dashboardDescription" class="par">
-            The quick brown fox jumped over the lazy dog. The quick brown fox
-            jumped over the lazy dog. The quick brown fox jumped over the lazy
-            dog.
-          </p>
-          <span
-            style="
-              display: grid;
-              grid-template-columns: repeat(4, 1fr);
-              grid-template-rows: repeat(2, 1fr);
-              gap: 1px;
-              height: 100%;
-              width: 100%;
-              margin: 0px;
-              padding: 0px;
-            "
-          >
-            <span
-              class="howworkcard"
-              style="grid-column: 1/3; border-radius: 5px; grid-row: 1/3"
-            >
-              <h3
-                class="amc10subtitle ittyBitty"
-                style="color: var(--text-color)"
-              >
-                Assignments
-              </h3>
+          </div>
+          <nav id="sidebarPlaceholder"></nav>
+          <script type="module" src="subfolder-sidebar.js"></script>
+          <div id="top-bar">
+            <div class="aContainer">
+              <a href="/index.html" class="top-text">Home</a>
+            </div>
+            <div class="center-align">
+              <button class="topBtn" onclick="window.location.href = 'index.html'">
+                <img
+                  alt="full Saintly Logo"
+                  class="fullLogo"
+                  src="/images/fullLogo.png"
+                />
+              </button>
+            </div>
+            <div class="right-align">
               <span
-                style="
-                  display: flex;
-                  flex-direction: row;
-                  justify-content: left;
-                  width: min-content;
-                  gap: 5px;
-                  justify-items: left;
-                  align-content: flex-start;
-                  align-items: flex-start;
-                "
+                class="material-symbols-outlined airplane helpButton"
+                id="helpButton"
               >
-                <button class="start-practice next" style="text-wrap: nowrap">
-                  See All Assignments
-                </button>
-                <button id="createAssignment"class="start-practice" style="text-wrap: nowrap">
-                  Create Assignment +
-                </button>
+                send
               </span>
-              <div
-                style="
-                  display: grid;
-                  grid-template-columns: repeat(10, 1fr);
-                  gap: 1px;
-                "
+              <span
+                onclick="window.location.href = 'volunteer.html'"
+                class="material-symbols-outlined volunteerButton"
               >
-                <span
-                  style="
-                    grid-column: 1/8;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 2.5px;
-                  "
-                >
-                  <p class="par">Title</p>
-                </span>
-                <span
-                  style="
-                    grid-column: 8/10;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 2.5px;
-                  "
-                >
-                  <p class="par">Completion</p>
-                </span>
-                <span
-                  style="
-                    grid-column: 10/11;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 2.5px;
-                  "
-                >
-                  <p class="par">Due Date</p>
-                </span>
-              </div>
-              <hr />
-              <div
-                id="dashboardAssignmentsGrid"
-                style="
-                  display: grid;
-                  grid-template-columns: repeat(10, 1fr);
-                  gap: 1px;
-                  overflow: scroll;
-                "
+                volunteer_activism
+              </span>
+              <span
+                class="material-symbols-outlined volunteerButton brightness"
+                id="brightness"
               >
-                        </div>
-            </span>
-            <span
-              class="howworkcard"
-              style="grid-column: 3/4; border-radius: 5px; grid-row: 1/3"
-            >
-              <p class="par">This is the second box</p>
-            </span>
-            <span
-              class="howworkcard"
-              style="grid-column: 4/5; border-radius: 5px; grid-row: 1/2"
-            >
-              <p class="par">This is the third box</p>
-            </span>
-            <span
-              class="howworkcard"
-              style="grid-column: 4/5; border-radius: 5px; grid-row: 2/3"
-            >
-              <p class="par">This is the fourth row!</p>
-            </span>
-          </span>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(2, 1fr)">
-          <span  class="howworkcard" style="border-radius: 5px; grid-column: 1/7; grid-row: 1/3;">
-              <h3
-                class="amc10subtitle ittyBitty"
-                style="color: var(--text-color)"
+                sunny
+              </span>
+              <a
+                href="https://discord.gg/SuAvtn7595"
+                style="justify-self: flex-end"
+                class="start-practice hover"
+                id="joindiscord"
+                >Join Our Discord!</a
               >
-                Students
-                            </h3>
-                                 <span
+              <button
+                id="accountBtn"
                 style="
-                  display: flex;
+                  height: 34px;
+                  display: inline-flex;
                   flex-direction: row;
-                  justify-content: left;
-                  width: fit-content;
-                  gap: 5px;
-                  justify-items: left;
-                  align-content: flex-start;
-                  align-items: flex-start;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 6px;
+                  color: #88b0ff;
+                  font-family: &quot;National Park&quot;, sans-serif;
+                  padding: 0 12px;
+                  margin: 0 5px;
+                  cursor: pointer;
+                  width: auto !important;
+                  max-width: fit-content !important;
                 "
+                class="start-practice hover"
               >
-                            <button class="text-wrap: nowrap !important; align-self: left; start-practice next">See All Students</button>
-</span>
-                            <div id="studentsContainer" style="display: flex; flex-direction: column; gap: 25px; "></div>
-          </span>
-          <span class="howworkcard" style="border-radius: 5px; grid-column: 7/11; grid-row: 1/2">
-            <h3 class="amc10subtitle ittyBitty" style="color: var(--text-color)">
-              Journals
-            </h3>
-          </span>
-          <span class="howworkcard" style="border-radius: 5px; grid-column: 7/11; grid-row: 2/3">
-            <h3 class="amc10subtitle ittyBitty" style="color: var(--text-color)">
-              Courses
-            </h3>
-          </span>
-        </div>
-      </div>
-      <div id="newAssignmentView">
-          <h1 class="amc10subtitle ittyBitty">Create New Assignment</h1>
-          <p class="par">Create a new assignment for your students.</p>
-            <span style="display: flex; flex-direction: row; gap: 10px">
-              <div style="display: flex; flex-direction: column; gap: 5px;">
-                <p class="par">Preview</p>
-              <span class="howworkcard">
-                <h3 class="amc10subtitle ittyBitty">Title</h3>
-                <p class="par">XX% Complete • Due: MM/DD/YYYY • ## Days Left • %% Accuracy</p>
-                <p class="par">Description</p>
-                <p class="par">Article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text</p>
-                <span class="howworkcard">
-                  <h4 class="amc10subtitle ittyBitty">Question 1</h4>
-                  <span style="display: flex; flex-direction: row; gap: 2px">
-                    <div style="width: 25px; height: 25px; border-radius: 50%; background-color: var(--primary-color)"></div>
-                    <div style="width: 25px; height: 25px; border-radius: 50%; background-color: var(--border-color)"></div>
-                    <div style="width: 25px; height: 25px; border-radius: 50%; background-color: var(--border-color)"></div>                   
-                    <div style="width: 25px; height: 25px; border-radius: 50%; background-color: var(--border-color)"></div>
+                <span
+                  class="material-symbols-outlined"
+                  style="
+                    margin: 0;
+                    font-size: 20px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #88b0ff;
+                  "
+                >
+                  account_circle
+                </span>
+                <span style="white-space: nowrap" id="username-display">Log In</span>
+              </button>
+            </div>
+          </div>
+
+          <main style="padding-top: 50px" id="main">
+            <div id="overlay"></div>
+            <div id="cardsView" style="display: none">
+              <h1 id="cardsViewTitle" class="amc10title">Welcome User-Admin</h1>
+              <h2 class="amc10subtitle">Your Classsrooms</h2>
+              <span
+                id="classroomsCardsContainer"
+                style="display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap"
+              >
+                <span class="howworkcard" style="flex: 25%; max-width: 25%">
+                  <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
+                    Classroom Title
+                  </h3>
+                  <span
+                    style="
+                      display: flex;
+                      flex-direction: row;
+                      justify-content: space-between;
+                      margin-top: 0px;
+                      margin-bottom: 0px;
+                    "
+                  >
+                    <p class="par">18 students</p>
+                    <p class="par">25% Assginment Completion</p>
                   </span>
-                  <p class="par">Question text question text question text question text</p>
-                  <input type="text">
-                  <button class="start-practice">Submit</button>
+                  <hr class="hrcard" />
+                  <p class="par">
+                    The quick brown fox jumped over the lazy dog. The quick brown fox
+                    jumped over the lazy dog. The quick brown fox jumped over the lazy
+                    dog.
+                  </p>
+                </span>
+                <span class="howworkcard" style="flex: 25%; max-width: 25%">
+                  <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
+                    Classroom Title
+                  </h3>
+                  <span
+                    style="
+                      display: flex;
+                      flex-direction: row;
+                      justify-content: space-between;
+                      margin-top: 0px;
+                      margin-bottom: 0px;
+                    "
+                  >
+                    <p class="par">18 students</p>
+                    <p class="par">25% Assginment Completion</p>
+                  </span>
+                  <hr class="hrcard" />
+                  <p class="par">
+                    The quick brown fox jumped over the lazy dog. The quick brown fox
+                    jumped over the lazy dog. The quick brown fox jumped over the lazy
+                    dog.
+                  </p>
+                </span>
+                <span class="howworkcard" style="flex: 25%; max-width: 25%">
+                  <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
+                    Classroom Title
+                  </h3>
+                  <span
+                    style="
+                      display: flex;
+                      flex-direction: row;
+                      justify-content: space-between;
+                      margin-top: 0px;
+                      margin-bottom: 0px;
+                    "
+                  >
+                    <p class="par">18 students</p>
+                    <p class="par">25% Assginment Completion</p>
+                  </span>
+                  <hr class="hrcard" />
+                  <p class="par">
+                    The quick brown fox jumped over the lazy dog. The quick brown fox
+                    jumped over the lazy dog. The quick brown fox jumped over the lazy
+                    dog.
+                  </p>
+                </span>
+                <span class="howworkcard" style="flex: 25%; max-width: 25%">
+                  <h3 class="amc10subtitle ittyBitty" style="margin-bottom: 0px">
+                    Classroom Title
+                  </h3>
+                  <span
+                    style="
+                      display: flex;
+                      flex-direction: row;
+                      justify-content: space-between;
+                      margin-top: 0px;
+                      margin-bottom: 0px;
+                    "
+                  >
+                    <p class="par">18 students</p>
+                    <p class="par">25% Assginment Completion</p>
+                  </span>
+                  <hr class="hrcard" />
+                  <p class="par">
+                    The quick brown fox jumped over the lazy dog. The quick brown fox
+                    jumped over the lazy dog. The quick brown fox jumped over the lazy
+                    dog.
+                  </p>
                 </span>
               </span>
+            </div>
+            <div id="dashboardView">
+              <div style="position: relative; min-height: 50dvh">
+                <span
+                  stye="display: flex; flex-direction: row; align-content: center; gap: 30px"
+                >
+                  <h1 class="amc10title" id="dashboardTitle">Classroom</h1>
+                  <span id="dashboardTagsContainer" style="display: flex; flex-direction: row; gap: 5px">
+                    <span class="saintly-tag">School Classroom</span>
+                    <span class="saintly-tag">Math Club</span>
+                  </span>
+                </span>
+
+                <p id="dashboardDetails" style="font-size: 20px">
+                  18 students • 30% Average Completion • 15 Upcoming Assignments
+                </p>
+                <p id="joinCodeDisplay" style="font-size: 20px; color: var(--primary-color)">
+                  Join
+                </p>
+                <span style="display: none; border-radius: 20px; border: 2px solid var(--accent-color); border-color: var(--accent-color); width: 75%; padding: 17px;"id="warning">
+                  <h3 style="margin-bottom: 5px" class="amc10subtitle ittyBitty">
+                    You Have One Pending Student
+                  </h3>
+                  <button class="start-practice-orange">See Student Dashboard</button>
+                </span>
+                <p id="dashboardDescription" class="par">
+                  The quick brown fox jumped over the lazy dog. The quick brown fox
+                  jumped over the lazy dog. The quick brown fox jumped over the lazy
+                  dog.
+                </p>
+                <span
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    grid-template-rows: repeat(2, 1fr);
+                    gap: 1px;
+                    height: 100%;
+                    width: 100%;
+                    margin: 0px;
+                    padding: 0px;
+                  "
+                >
+                  <span
+                    class="howworkcard"
+                    style="grid-column: 1/3; border-radius: 5px; grid-row: 1/3"
+                  >
+                    <h3
+                      class="amc10subtitle ittyBitty"
+                      style="color: var(--text-color)"
+                    >
+                      Assignments
+                    </h3>
+                    <span
+                      style="
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: left;
+                        width: min-content;
+                        gap: 5px;
+                        justify-items: left;
+                        align-content: flex-start;
+                        align-items: flex-start;
+                      "
+                    >
+                      <button class="start-practice next" style="text-wrap: nowrap">
+                        See All Assignments
+                      </button>
+                      <button id="createAssignment"class="start-practice" style="text-wrap: nowrap">
+                        Create Assignment +
+                      </button>
+                    </span>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: repeat(10, 1fr);
+                        gap: 1px;
+                      "
+                    >
+                      <span
+                        style="
+                          grid-column: 1/8;
+                          display: flex;
+                          flex-direction: column;
+                          gap: 2.5px;
+                        "
+                      >
+                        <p class="par">Title</p>
+                      </span>
+                      <span
+                        style="
+                          grid-column: 8/10;
+                          display: flex;
+                          flex-direction: column;
+                          gap: 2.5px;
+                        "
+                      >
+                        <p class="par">Completion</p>
+                      </span>
+                      <span
+                        style="
+                          grid-column: 10/11;
+                          display: flex;
+                          flex-direction: column;
+                          gap: 2.5px;
+                        "
+                      >
+                        <p class="par">Due Date</p>
+                      </span>
+                    </div>
+                    <hr />
+                    <div
+                      id="dashboardAssignmentsGrid"
+                      style="
+                        display: grid;
+                        grid-template-columns: repeat(10, 1fr);
+                        gap: 1px;
+                        overflow: scroll;
+                      "
+                    >
+                              </div>
+                  </span>
+                  <span
+                    class="howworkcard"
+                    style="grid-column: 3/4; border-radius: 5px; grid-row: 1/3"
+                  >
+                    <p class="par">This is the second box</p>
+                  </span>
+                  <span
+                    class="howworkcard"
+                    style="grid-column: 4/5; border-radius: 5px; grid-row: 1/2"
+                  >
+                    <p class="par">This is the third box</p>
+                  </span>
+                  <span
+                    class="howworkcard"
+                    style="grid-column: 4/5; border-radius: 5px; grid-row: 2/3"
+                  >
+                    <p class="par">This is the fourth row!</p>
+                  </span>
+                </span>
               </div>
-              </span>
-            </span>
-        </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
-<div class="helpPannel"  id="accountPannel">
-  <div id="login">
-    <h2 class="amc10subtitle ittyBitty">Welcome Back!</h2>
-      <p class="par">Access your progress across all your devices</p>
-    <p id="login-error" style="color: red"></p>
-    <input type="email" id="login-email" placeholder="Email"/>
-    <input type="password" id="login-password" placeholder = "Password"/>
-  <span style="display: flex; flex-direction: row; justify-content: flex-start; gap: 16px">
-
-  </span>
-        <button id="btn-login" class="start-practice">Log In</button>
-        <button class="start-practice" id="btn-request-reset">Forgot Your Password? Send a Reset Email</button>
-
-
-  </div>
-  <div id="signup" style="display: none">
-    <p id="signup-error" style="color: red"></p>
-  <h2 class="amc10subtitle ittyBitty">Make an Account</h2>
-  <p class="par">Want to store your progress, see how you stand in comparison to other students, and climb the leaderboard? Create a free account today!</p>
-  <div id="auth-container">
-  <input type="email" id="auth-email" placeholder="Email" />
-  <input type="password" id="auth-password" placeholder="Password" />
-        <input type="password" id="auth-password-check" placeholder = "Confirm Password"/>
-  <input type="text" id="auth-username" placeholder="Display Name" />
-  </div>
-      <button id="btn-signup" class="start-practice">Sign Up</button>
-</div>
-<a class="amc10subtitle ittyBitty pset-link" href="your dashboard.html" id="btn-dashboard">Username</a>
-        <button id="btn-logout" class="start-practice"style="display: none; cursor: pointer;">Log Out</button>
-  <button id="no-account" class="start-practice">Don't have an account? Sign Up!</button>
-  <button id="btn-delete-account" class="start-practice" style="display: none">
-  Delete Account & Wipe Progress
-</button>
-</div>
-
-<div id = "helpPannel" class = "helpPannel">
-  <h2>Need Some Help?</h2>
-  <p class="par">Contact us through our form</p>
-<div data-fs-success></div>
-<div data-fs-error></div>
-
-<form
-  action="https://formspree.io/f/mwvwgrwr"
-  method="POST"
->
-<label class="formsubmission">
-  Name:
-  <input type="text" name="name" placeholder="First Last">
-</label>
-  <label class="formsubmission">
-    Email:
-    <input type="email" name="email" placeholder="youremail@gmail.com">
-  </label>
-  <label class="formsubmission">
-    Message:
-    <input type="text"name="message" required></input>
-  </label>
-  <!-- your other form fields go here -->
-<label class="formsubmission">
-  <p>What type of message is this?</p>
-  <div class="mcqwrapper" style="display: flex; flex-wrap: wrap; gap: 8px 16px;">
-    <label class="checkbox-option">
-      <input type="checkbox" name="messageType"> Reporting an Error
-    </label>
-    <label class="checkbox-option">
-      <input type="checkbox" name="messageType"> Suggesting an addition
-    </label>
-    <label class="checkbox-option">
-      <input type="checkbox" name="messageType"> Feedback or Review
-    </label>
-    <label class="checkbox-option">
-      <input type="checkbox" name="messageType"> Other
-    </label>
-  </div>
-</label></form></div><div class="helpPannel" id="privacyPolicy" display="none">
-  <h4>Privacy Policy</h4>
-  <h5>Data Collection</h5>
-  <li>We use local storage to track and save your ELO on your device</li>
-  <li>We use Supabase backend to track overall acuracy on questions</li>
-  <li>We trackk individual user usage on our website, pages, etc. by tracking time spent and interaction</li>
-  <h5>How we use your data</h5>
-  <li>To personalize your learning experience</li>
-  <li>We never sell your data to third parties</li>
-  <h5>Children's Privacy</h5>
-  <li>Saintly is intended for students. We encourage parents to monitor their children's internet usage. We do not knowingly collect personal information from children under 13 without parental consent (per COPPA guidelines).</li>
-</div>
-<div class="helpPannel" id="termsAndConditions" display="none">
-  <h4>Terms and Conditions</h4>
-  <li>By using Saintly you agree to the terms and conditions</li>
-  <li>You may not scrape the site or re-distribute our unique interactive code without permission.</li>
-  <li>Be "Saintly." No harassment, no attempts to hack the site, and no using the platform to cheat on active competitions.</li>
-  <li>Math is hard! While we strive for 100% accuracy, Saintly is provided "as is." We aren't responsible if a specific formula explanation doesn't lead to a perfect AMC score (though we hope it does!).</li>
-  <li>Saintly and its volunteers are not liable for any damages arising from your use of the site.</li>
-</div>
-
-    </main>
-<footer class="saintly-footer">
-    <div class="footer-content">
-        <div class="footer-section">
-            <img class="footer-logo" src="/images/fullLogo.png" height="35px"></img>
-            <p>Making competition math accessible for everyone.</p>
-        </div>
-        <div class="footer-section">
-            <h4>Quick Links</h4>
-            <ul>
-                <li><a href="/index.html">Home</a></li>
-                <li><a href="volunteer.html">Volunteer</a></li>
-                <li><a href="am10.html">AMC 10</a></li>
-                <li><a href="amc10adaptivepractice.html">Adaptive Practice</a></li>
-                <li><a href="amc10algebra.html">Algebra</a></li>
-                <li><a href="algebra.html">Topics Dashboard</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Contact</h4>
-            <div class="social-icons">
-      <a>saintly.math@gmail.com</a>
-              <span style="display: flex; flex-direction: row">
-<a href="https://instagram.com/saintly.math" class="fa fa-instagram" style="display: inline-block"><p style='font-family: "National Park", sans-serif; display: inline-block; margin-left: 10px'>@saintly.math</p></a>
-</span>
-                            <span style="display: flex; flex-direction: row">
-<a href="https://pinterest.com/saintlymath" class="fa fa-pinterest" style="display: inline-block"><p style='font-family: "National Park", sans-serif; display: inline-block; margin-left: 10px'>Saintly</p></a>
-
-</span>
+              <div style="display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(2, 1fr)">
+                <span  class="howworkcard" style="border-radius: 5px; grid-column: 1/7; grid-row: 1/3;">
+                    <h3
+                      class="amc10subtitle ittyBitty"
+                      style="color: var(--text-color)"
+                    >
+                      Students
+                                  </h3>
+                                      <span
+                      style="
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: left;
+                        width: fit-content;
+                        gap: 5px;
+                        justify-items: left;
+                        align-content: flex-start;
+                        align-items: flex-start;
+                      "
+                    >
+                                  <button class="text-wrap: nowrap !important; align-self: left; start-practice next">See All Students</button>
+      </span>
+                                  <div id="studentsContainer" style="display: flex; flex-direction: column; gap: 25px; "></div>
+                </span>
+                <span class="howworkcard" style="border-radius: 5px; grid-column: 7/11; grid-row: 1/2">
+                  <h3 class="amc10subtitle ittyBitty" style="color: var(--text-color)">
+                    Journals
+                  </h3>
+                </span>
+                <span class="howworkcard" style="border-radius: 5px; grid-column: 7/11; grid-row: 2/3">
+                  <h3 class="amc10subtitle ittyBitty" style="color: var(--text-color)">
+                    Courses
+                  </h3>
+                </span>
+              </div>
+            </div>
+            <div id="newAssignmentView">
+                <h1 class="amc10subtitle ittyBitty">Create New Assignment</h1>
+                <p class="par">Create a new assignment for your students.</p>
+                  <span style="display: flex; flex-direction: row; gap: 10px">
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <span class="howworkcard">
+                      <h3 class="amc10subtitle ittyBitty">Title</h3>
+                      <p class="par">XX% Complete • Due: MM/DD/YYYY • ## Days Left • %% Accuracy</p>
+                      <p class="par">Description</p>
+                      <p class="par">Article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text</p>
+                      <span class="howworkcard">
+                        <h4 style="margin-bottom: 0" class="amc10subtitle ittyBitty">Question 1</h4>
+                        <span style="display: flex; flex-direction: row; gap: 3px">
+                          <div style="width: 15px; height: 15px; border-radius: 50%; background-color: var(--primary-color)"></div>
+                          <div style="width: 15px; height: 15px; border-radius: 50%; background-color: var(--border-color)"></div>
+                          <div style="width: 15px; height: 15px; border-radius: 50%; background-color: var(--border-color)"></div>                   
+                          <div style="width: 15px; height: 15px; border-radius: 50%; background-color: var(--border-color)"></div>
+                        </span>
+                        <p class="par">Question text question text question text question text</p>
+                        <input type="text">
+                        <button class="start-practice">Submit</button>
+                      </span>
+                    </span>
+                    </div>
+                    <span class="howworkcard" style="display: flex; flex-direction: column; gap: 5px">
+                      <div id="createAssignmentPannel">
+                      <h3 class="amc10subtitle ittyBitty">
+                        Create Your Assignment
+                      </h3>
+                      <p class="par">Title</p>
+                      <input type="text" id="assignmentTitleInput" placeholder="Assignment Title">
+                      <p class="par">Description/Instructions</p>
+                      <textarea id="assignmentDescriptionInput"></textarea>
+                      <p class="par">Due Date</p>
+                      <input type="date" id="assignmentDueDateInput">
+                      <p class="par">Format</p>
+                      <span style="display: flex; flex-direction: column">
+                        <span style="display: flex; flex-direction: column">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <p class="par" style="color: var(--text-variant)">Article</p>
                 </div>
-        </div>
-        <div class="footer-section">
-          <h4>Privacy</h4>
-          <ul><li><a href="javascript:void(0)" onclick="myFunction()">Privacy Policy</a></li>
-            <li><a href="javascript:void(0)" onclick="myFunctionTwo()">Terms and Conditions</a></li>
-            </ul>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                <p class="par" style="color: var(--text-variant)">Question Set Only</p>
+                </div>
+
+                      </span>
+                    </span>
+                    <div id="articleCreateYourOwnInput">
+                      <p class="par">Article Text</p>
+                      <p class="par" font-size="10px">You can format your article using markdown.</p>
+                      <textarea id="assignmentArticleInput"></textarea>
+                      <p class="par">Completion Criteria</p>
+                          <span style="display: flex; flex-direction: column">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <p class="par" style="color: var(--text-variant)">Read Through</p>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                <p class="par" style="color: var(--text-variant)">Problem Set Completion</p>
+                </div>
+                <div id="assignmentArticleInputQuestions">
+                  <p class="par">Questions</p> 
+                  <div style="display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap">
+                    <span class="howworkcard" style="flex: 50%; width: 50%">
+                      <span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; text-align: center; min-height: 100px; align-content: center; justify-content: center;">
+                        add_circle
+                      </span>
+                    </span>
+                  </div>
+                  <p class="par">Shuffle Questions?</p>
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <p class="par" style="color: var(--text-variant)">Yes</p>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                <p class="par" style="color: var(--text-variant)">No</p>
+</div>
+                <p class="par">How many questions?</p>
+                <input type="number">
+                <p class="par">Minimum Accuracy?</p>
+                <p class="par" font-size="10px">Enter a value between 0 and 100. If 0, no minimum accuracy is required and students will only get one chance to complete the exercise.</p>
+                </div>
+                </div>
+                <div id="assignmentQuestionInput">
+                  <p class="par">Questions</p> 
+                  <div style="display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap">
+                    <span class="howworkcard" style="flex: 50%; width: 50%">
+                      <span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; text-align: center; min-height: 100px; align-content: center; justify-content: center;">
+                        add_circle
+                      </span>
+                    </span>
+                  </div>
+                  <p class="par">Shuffle Questions?</p>
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <p class="par" style="color: var(--text-variant)">Yes</p>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                <p class="par" style="color: var(--text-variant)">No</p>
+</div>
+                <p class="par">How many questions?</p>
+                <input type="number">
+                <p class="par">Minimum Accuracy?</p>
+                <p class="par" font-size="10px">Enter a value between 0 and 100. If 0, no minimum accuracy is required and students will only get one chance to complete the exercise.</p>
+                </div>
+                </div>
+                </div>
+                </div>
+                      </span>
+                    </div>
+      </div>
+      <div id="presetAssignmentPannel">
+
+      </div>
+                    </span>
+                  </span>
+              </div>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+      <div class="helpPannel"  id="accountPannel">
+        <div id="login">
+          <h2 class="amc10subtitle ittyBitty">Welcome Back!</h2>
+            <p class="par">Access your progress across all your devices</p>
+          <p id="login-error" style="color: red"></p>
+          <input type="email" id="login-email" placeholder="Email"/>
+          <input type="password" id="login-password" placeholder = "Password"/>
+        <span style="display: flex; flex-direction: row; justify-content: flex-start; gap: 16px">
+
+        </span>
+              <button id="btn-login" class="start-practice">Log In</button>
+              <button class="start-practice" id="btn-request-reset">Forgot Your Password? Send a Reset Email</button>
+
 
         </div>
-    </div>
-    <div class="footer-bottom">
-        &copy; 2026 Saintly Math. Built with drive.
-    </div>
-</footer>
-</body>
+        <div id="signup" style="display: none">
+          <p id="signup-error" style="color: red"></p>
+        <h2 class="amc10subtitle ittyBitty">Make an Account</h2>
+        <p class="par">Want to store your progress, see how you stand in comparison to other students, and climb the leaderboard? Create a free account today!</p>
+        <div id="auth-container">
+        <input type="email" id="auth-email" placeholder="Email" />
+        <input type="password" id="auth-password" placeholder="Password" />
+              <input type="password" id="auth-password-check" placeholder = "Confirm Password"/>
+        <input type="text" id="auth-username" placeholder="Display Name" />
+        </div>
+            <button id="btn-signup" class="start-practice">Sign Up</button>
+      </div>
+      <a class="amc10subtitle ittyBitty pset-link" href="your dashboard.html" id="btn-dashboard">Username</a>
+              <button id="btn-logout" class="start-practice"style="display: none; cursor: pointer;">Log Out</button>
+        <button id="no-account" class="start-practice">Don't have an account? Sign Up!</button>
+        <button id="btn-delete-account" class="start-practice" style="display: none">
+        Delete Account & Wipe Progress
+      </button>
+      </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-  <script type="module" src="classroom-dashboard.js"></script>
-</html>
+      <div id = "helpPannel" class = "helpPannel">
+        <h2>Need Some Help?</h2>
+        <p class="par">Contact us through our form</p>
+      <div data-fs-success></div>
+      <div data-fs-error></div>
+
+      <form
+        action="https://formspree.io/f/mwvwgrwr"
+        method="POST"
+      >
+      <label class="formsubmission">
+        Name:
+        <input type="text" name="name" placeholder="First Last">
+      </label>
+        <label class="formsubmission">
+          Email:
+          <input type="email" name="email" placeholder="youremail@gmail.com">
+        </label>
+        <label class="formsubmission">
+          Message:
+          <input type="text"name="message" required></input>
+        </label>
+        <!-- your other form fields go here -->
+      <label class="formsubmission">
+        <p>What type of message is this?</p>
+        <div class="mcqwrapper" style="display: flex; flex-wrap: wrap; gap: 8px 16px;">
+          <label class="checkbox-option">
+            <input type="checkbox" name="messageType"> Reporting an Error
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="messageType"> Suggesting an addition
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="messageType"> Feedback or Review
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="messageType"> Other
+          </label>
+        </div>
+      </label></form></div><div class="helpPannel" id="privacyPolicy" display="none">
+        <h4>Privacy Policy</h4>
+        <h5>Data Collection</h5>
+        <li>We use local storage to track and save your ELO on your device</li>
+        <li>We use Supabase backend to track overall acuracy on questions</li>
+        <li>We trackk individual user usage on our website, pages, etc. by tracking time spent and interaction</li>
+        <h5>How we use your data</h5>
+        <li>To personalize your learning experience</li>
+        <li>We never sell your data to third parties</li>
+        <h5>Children's Privacy</h5>
+        <li>Saintly is intended for students. We encourage parents to monitor their children's internet usage. We do not knowingly collect personal information from children under 13 without parental consent (per COPPA guidelines).</li>
+      </div>
+      <div class="helpPannel" id="termsAndConditions" display="none">
+        <h4>Terms and Conditions</h4>
+        <li>By using Saintly you agree to the terms and conditions</li>
+        <li>You may not scrape the site or re-distribute our unique interactive code without permission.</li>
+        <li>Be "Saintly." No harassment, no attempts to hack the site, and no using the platform to cheat on active competitions.</li>
+        <li>Math is hard! While we strive for 100% accuracy, Saintly is provided "as is." We aren't responsible if a specific formula explanation doesn't lead to a perfect AMC score (though we hope it does!).</li>
+        <li>Saintly and its volunteers are not liable for any damages arising from your use of the site.</li>
+      </div>
+
+          </main>
+      <footer class="saintly-footer">
+          <div class="footer-content">
+              <div class="footer-section">
+                  <img class="footer-logo" src="/images/fullLogo.png" height="35px"></img>
+                  <p>Making competition math accessible for everyone.</p>
+              </div>
+              <div class="footer-section">
+                  <h4>Quick Links</h4>
+                  <ul>
+                      <li><a href="/index.html">Home</a></li>
+                      <li><a href="volunteer.html">Volunteer</a></li>
+                      <li><a href="am10.html">AMC 10</a></li>
+                      <li><a href="amc10adaptivepractice.html">Adaptive Practice</a></li>
+                      <li><a href="amc10algebra.html">Algebra</a></li>
+                      <li><a href="algebra.html">Topics Dashboard</a></li>
+                  </ul>
+              </div>
+              <div class="footer-section">
+                  <h4>Contact</h4>
+                  <div class="social-icons">
+            <a>saintly.math@gmail.com</a>
+                    <span style="display: flex; flex-direction: row">
+      <a href="https://instagram.com/saintly.math" class="fa fa-instagram" style="display: inline-block"><p style='font-family: "National Park", sans-serif; display: inline-block; margin-left: 10px'>@saintly.math</p></a>
+      </span>
+                                  <span style="display: flex; flex-direction: row">
+      <a href="https://pinterest.com/saintlymath" class="fa fa-pinterest" style="display: inline-block"><p style='font-family: "National Park", sans-serif; display: inline-block; margin-left: 10px'>Saintly</p></a>
+
+      </span>
+                      </div>
+              </div>
+              <div class="footer-section">
+                <h4>Privacy</h4>
+                <ul><li><a href="javascript:void(0)" onclick="myFunction()">Privacy Policy</a></li>
+                  <li><a href="javascript:void(0)" onclick="myFunctionTwo()">Terms and Conditions</a></li>
+                  </ul>
+
+              </div>
+          </div>
+          <div class="footer-bottom">
+              &copy; 2026 Saintly Math. Built with drive.
+          </div>
+      </footer>
+      </body>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+        <script type="module" src="classroom-dashboard.js"></script>
+      </html>
