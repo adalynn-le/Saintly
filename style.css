@@ -7437,3 +7437,6 @@ transform: rotate(-30deg)
 .start-practice:hover{
   color: white !important;
 }
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+}

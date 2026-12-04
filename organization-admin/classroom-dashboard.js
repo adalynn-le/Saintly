@@ -583,6 +583,7 @@ function newAssignment(id) {
   showView("newAssignment");
   const course = courses.find((c) => String(c.id) === id);
   if (!course) return go("/");
+  createAssignmentView(course);
 }
 function analyticsView(id) {
   showView("dashboard");
@@ -630,3 +631,77 @@ function showView(name) {
     name === "newAssignment" ? "block" : "none";
 }
 render();
+function createAssignmentView(course) {
+  let assignmentData = [];
+  document.getElementById("articleCreateYourOwnInput").style.display = "none";
+  document.getElementById("assignmentQuestionInput").style.display = "none";
+  document
+    .getElementById("assignmentTitleInput")
+    .addEventListener("input", function () {
+      document.getElementById("assignmentTitlePreview").innerHTML = this.value;
+      assignmentData.title = this.value;
+      if (this.value.trim() === "") {
+        this.style.borderColor = "red";
+        this.placeholder = "Title cannot be empty";
+        this.style.placeholderColor = "red !important";
+      }
+    });
+  document.getElementById("assignmentDescriptionPreview").innerHTML = "";
+  document
+    .getElementById("assignmentDescriptionInput")
+    .addEventListener("input", function () {
+      document.getElementById("assignmentDescriptionPreview").innerHTML =
+        this.value;
+      assignmentData.description = this.value;
+    });
+  document
+    .getElementById("assignmentDueDateInput")
+    .addEventListener("input", function () {
+      const dueDate = this.value ? new Date(`${this.value}T00:00:00`) : null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const daysLeft = dueDate
+        ? Math.round((dueDate - today) / (24 * 60 * 60 * 1000))
+        : "##";
+      if (!this.value || !dueDate || Number.isNaN(dueDate.getTime())) {
+        this.style.borderColor = "red";
+        document.getElementById("dateError").innerHTML =
+          "Please enter a complete due date";
+      } else if (dueDate < today) {
+        this.style.borderColor = "red";
+        document.getElementById("dateError").innerHTML =
+          "Due date cannot be in the past";
+      } else {
+        this.style.borderColor = "";
+        document.getElementById("dateError").innerHTML = "";
+        document.getElementById("assignmentDetailsPreview").innerHTML =
+          `XX% Complete • Due: ${dateToPlainText(this.value)} • ${daysLeft} Days Left • %% Accuracy`;
+      }
+      assignmentData.dueDate = this.value;
+    });
+  document
+    .getElementById("formatOptionsAssignment")
+    .querySelectorAll(".option")
+    .forEach((option) => {
+      option.addEventListener("click", function () {
+        document
+          .getElementById("formatOptionsAssignment")
+          .querySelectorAll(".option")
+          .forEach((opt) => {
+            opt.querySelector(".material-symbols-rounded").textContent =
+              "radio_button_unchecked";
+            opt.querySelector(".material-symbols-rounded").style.color =
+              "var(--text-color)";
+          });
+        option.querySelector(".material-symbols-rounded").textContent =
+          "radio_button_checked";
+        option.querySelector(".material-symbols-rounded").style.color =
+          "var(--primary-color)";
+      });
+      assignmentData.format = option.querySelector(".par").textContent;
+    });
+}
+function dateToPlainText(dateString) {
+  const [year, month, day] = dateString.split("-");
+  return `${month}/${day}/${year}`;
+}

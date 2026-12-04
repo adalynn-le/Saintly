@@ -498,10 +498,10 @@
                   <span style="display: flex; flex-direction: row; gap: 10px">
                     <div style="display: flex; flex-direction: column; gap: 5px;">
                     <span class="howworkcard">
-                      <h3 class="amc10subtitle ittyBitty">Title</h3>
-                      <p class="par">XX% Complete • Due: MM/DD/YYYY • ## Days Left • %% Accuracy</p>
-                      <p class="par">Description</p>
-                      <p class="par">Article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text</p>
+                      <h3 id="assignmentTitlePreview" class="amc10subtitle ittyBitty">Title</h3>
+                      <p id="assignmentDetailsPreview" class="par">XX% Complete • Due: MM/DD/YYYY • ## Days Left • %% Accuracy</p>
+
+                      <p id="assignmentDescriptionPreview" class="par">Article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text</p>
                       <span class="howworkcard">
                         <h4 style="margin-bottom: 0" class="amc10subtitle ittyBitty">Question 1</h4>
                         <span style="display: flex; flex-direction: row; gap: 3px">
@@ -526,16 +526,17 @@
                       <p class="par">Description/Instructions</p>
                       <textarea id="assignmentDescriptionInput"></textarea>
                       <p class="par">Due Date</p>
+                      <p class="par" style="color: red" id="dateError"></p>
                       <input type="date" id="assignmentDueDateInput">
                       <p class="par">Format</p>
                       <span style="display: flex; flex-direction: column">
-                        <span style="display: flex; flex-direction: column">
+                        <span id="formatOptionsAssignment" style="display: flex; flex-direction: column">
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
                   <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
                   <p class="par" style="color: var(--text-variant)">Article</p>
                 </div>
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
-                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                  <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
                 <p class="par" style="color: var(--text-variant)">Question Set Only</p>
                 </div>
 
