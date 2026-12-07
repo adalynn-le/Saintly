@@ -3,7 +3,30 @@ const routes = [
   [/^\/classrooms\/([\w-]+)$/, analyticsView],
   [/^\/newAssignment\/([\w-]+)$/, newAssignment],
 ];
-
+marked.use({
+  extensions: [
+    {
+      name: "highlight",
+      level: "inline",
+      start(src) {
+        return src.indexOf("==");
+      },
+      tokenizer(src) {
+        const m = /^==([^=\n]+)==/.exec(src);
+        if (m) {
+          return {
+            type: "highlight",
+            raw: m[0],
+            tokens: this.lexer.inlineTokens(m[1]),
+          };
+        }
+      },
+      renderer(token) {
+        return `<mark class="hl">${this.parser.parseInline(token.tokens)}</mark>`;
+      },
+    },
+  ],
+});
 function render() {
   const path = location.hash.slice(1) || "/";
   for (const [re, view] of routes) {
@@ -21,7 +44,6 @@ addEventListener("hashchange", render);
 const toggleBrightness = document.getElementById("brightness");
 let colorMode = "light";
 let colorModeTrue = localStorage.getItem("colorMode");
-console.log(colorModeTrue);
 if (colorModeTrue !== false) {
   console.log("setting color mode");
   colorMode = colorModeTrue;
@@ -631,10 +653,10 @@ function showView(name) {
     name === "newAssignment" ? "block" : "none";
 }
 render();
+let assignmentData = [];
 function createAssignmentView(course) {
-  let assignmentData = [];
-  document.getElementById("articleCreateYourOwnInput").style.display = "none";
-  document.getElementById("assignmentQuestionInput").style.display = "none";
+  assignmentData = [];
+  assignmentData.questions = [];
   document
     .getElementById("assignmentTitleInput")
     .addEventListener("input", function () {
@@ -684,6 +706,7 @@ function createAssignmentView(course) {
     .querySelectorAll(".option")
     .forEach((option) => {
       option.addEventListener("click", function () {
+        toggleAssignmentFormat(option.querySelector(".par").innerHTML);
         document
           .getElementById("formatOptionsAssignment")
           .querySelectorAll(".option")
@@ -697,11 +720,127 @@ function createAssignmentView(course) {
           "radio_button_checked";
         option.querySelector(".material-symbols-rounded").style.color =
           "var(--primary-color)";
+        assignmentData.format = option.querySelector(".par").textContent;
       });
-      assignmentData.format = option.querySelector(".par").textContent;
     });
+  assignmentData.format = "Article";
+  document.getElementById("articleTextPreview").innerHTML = "";
+  document
+    .getElementById("assignmentArticleInput")
+    .addEventListener("input", function () {
+      document.getElementById("articleTextPreview").innerHTML =
+        DOMPurify.sanitize(marked.parse(this.value));
+      assignmentData.articleText = document.getElementById(
+        "assignmentArticleInput",
+      ).value;
+    });
+  assignmentData.completionCriteria = "Read Through";
+  toggleCompletionCriteria(assignmentData.completionCriteria);
 }
 function dateToPlainText(dateString) {
   const [year, month, day] = dateString.split("-");
   return `${month}/${day}/${year}`;
+}
+function toggleAssignmentFormat(format) {
+  if (format == "Article") {
+    document.getElementById("articleAssignmentInput").style.display = "block";
+    document.getElementById("assignmentQuestionInput").style.display = "none";
+    document.getElementById("articleTextPreview").style.display = "block";
+  } else {
+    document.getElementById("articleAssignmentInput").style.display = "none";
+    document.getElementById("assignmentQuestionInput").style.display = "block";
+    document.getElementById("articleTextPreview").style.display = "none";
+  }
+}
+function toggleCompletionCriteria(completionCriteria) {
+  if (assignmentData.format === "Article") {
+    if (completionCriteria === "Read Through") {
+      document.getElementById("assignmentQuestionInput").style.display = "none";
+      document.getElementById("completionCriteriaDisplay").innerHTML =
+        "To Complete: Read Through";
+    } else if (completionCriteria == "Problem Set Completion") {
+      document.getElementById("assignmentQuestionInput").style.display =
+        "block";
+      document
+        .getElementById("shuffleQuestions")
+        .querySelectorAll(".option")
+        .forEach((option) => {
+          option.addEventListener("click", function () {
+            document
+              .getElementById("shuffleQuestions")
+              .querySelectorAll(".option")
+              .forEach((opt) => {
+                opt.querySelector(".material-symbols-rounded").innerHTML =
+                  "radio_button_unchecked";
+                opt.querySelector(".material-symbols-rounded").style.color =
+                  "var(--text-color)";
+              });
+            option.querySelector(".material-symbols-rounded").innerHTML =
+              "radio_button_checked";
+            option.querySelector(".material-symbols-rounded").style.color =
+              "var(--primary-color)";
+          });
+          if (option.querySelector(".par").innerHTML == "Yes") {
+            assignmentData.shuffleQuestions = true;
+          } else {
+            assignmentData.shuffleQuestions = false;
+          }
+        });
+      document
+        .getElementById("articleHowManyQuestions")
+        .addEventListener("input", function () {
+          assignmentData.questionCount = this.value;
+        });
+      document
+        .getElementById("articleMinimumAccuracy")
+        .addEventListener("input", function () {
+          assignmentData.minAccuracy = this.value;
+        });
+      drawQuestionCards();
+    }
+  }
+}
+document
+  .getElementById("completionCriteria")
+  .querySelectorAll(".option")
+  .forEach((option) => {
+    const criterionText = option.querySelector(".par").textContent;
+
+    option.addEventListener("click", function () {
+      document
+        .getElementById("completionCriteria")
+        .querySelectorAll(".option")
+        .forEach((opt) => {
+          opt.querySelector(".material-symbols-rounded").textContent =
+            "radio_button_unchecked";
+          opt.querySelector(".material-symbols-rounded").style.color =
+            "var(--text-color)";
+        });
+      option.querySelector(".material-symbols-rounded").textContent =
+        "radio_button_checked";
+      option.querySelector(".material-symbols-rounded").style.color =
+        "var(--primary-color)";
+
+      assignmentData.completionCriteria = criterionText;
+      toggleCompletionCriteria(criterionText);
+    });
+  });
+function drawQuestionCards() {
+  assignmentData.questions.forEach((question) => {
+    const questionCard = document.createElement("span");
+    questionCard.classList = "howworkcard";
+    questionCard.style.flex = "1";
+    questionCard.innerHTML = `<h3 class="amc10subtitle ittyBitty">${question.title}</h3>
+    <p class="par">${question.text}</p>`;
+    document.getElementById("articleQuestionsSet").appendChild(questionCard);
+    if (window.MathJax) {
+      MathJax.typesetPromise([questionCard.querySelector(".par")]).catch(
+        () => {},
+      );
+    }
+  });
+  const addQuestionCard = document.createElement("span");
+  addQuestionCard.classList = "howworkcard";
+  addQuestionCard.innerHTML = `<span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; flex: 1;">add_circle</span>`;
+  document.getElementById("articleQuestionsSet").appendChild(addQuestionCard);
 }

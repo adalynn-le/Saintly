@@ -500,8 +500,9 @@
                     <span class="howworkcard">
                       <h3 id="assignmentTitlePreview" class="amc10subtitle ittyBitty">Title</h3>
                       <p id="assignmentDetailsPreview" class="par">XX% Complete • Due: MM/DD/YYYY • ## Days Left • %% Accuracy</p>
-
+                      <p class="par" id="completionCriteriaDisplay">To Complete: Read Through</p>
                       <p id="assignmentDescriptionPreview" class="par">Article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text</p>
+                      <p id="articleTextPreview" class="par">Article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text article text</p>
                       <span class="howworkcard">
                         <h4 style="margin-bottom: 0" class="amc10subtitle ittyBitty">Question 1</h4>
                         <span style="display: flex; flex-direction: row; gap: 3px">
@@ -542,78 +543,48 @@
 
                       </span>
                     </span>
+                    <div id="articleAssignmentInput">
                     <div id="articleCreateYourOwnInput">
                       <p class="par">Article Text</p>
                       <p class="par" font-size="10px">You can format your article using markdown.</p>
                       <textarea id="assignmentArticleInput"></textarea>
                       <p class="par">Completion Criteria</p>
-                          <span style="display: flex; flex-direction: column">
+                          <span style="display: flex; flex-direction: column" id="completionCriteria">
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
                   <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
                   <p class="par" style="color: var(--text-variant)">Read Through</p>
                 </div>
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
-                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                  <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
                 <p class="par" style="color: var(--text-variant)">Problem Set Completion</p>
                 </div>
-                <div id="assignmentArticleInputQuestions">
-                  <p class="par">Questions</p> 
-                  <div style="display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap">
-                    <span class="howworkcard" style="flex: 50%; width: 50%">
-                      <span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; text-align: center; min-height: 100px; align-content: center; justify-content: center;">
-                        add_circle
-                      </span>
-                    </span>
-                  </div>
-                  <p class="par">Shuffle Questions?</p>
-                  <div style="display: flex; flex-direction: column; gap: 10px">
-                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
-                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
-                  <p class="par" style="color: var(--text-variant)">Yes</p>
-                </div>
-                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
-                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
-                <p class="par" style="color: var(--text-variant)">No</p>
-</div>
-                <p class="par">How many questions?</p>
-                <input type="number">
-                <p class="par">Minimum Accuracy?</p>
-                <p class="par" font-size="10px">Enter a value between 0 and 100. If 0, no minimum accuracy is required and students will only get one chance to complete the exercise.</p>
-                </div>
-                </div>
+                </span>
+
                 <div id="assignmentQuestionInput">
                   <p class="par">Questions</p> 
-                  <div style="display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap">
-                    <span class="howworkcard" style="flex: 50%; width: 50%">
-                      <span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; text-align: center; min-height: 100px; align-content: center; justify-content: center;">
-                        add_circle
-                      </span>
-                    </span>
+                  <div id="articleQuestionsSet"style="display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap">
                   </div>
                   <p class="par">Shuffle Questions?</p>
-                  <div style="display: flex; flex-direction: column; gap: 10px">
+                  <div id="shuffleQuestions"style="display: flex; flex-direction: column; gap: 10px">
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
                   <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
                   <p class="par" style="color: var(--text-variant)">Yes</p>
                 </div>
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
-                  <span style="color: var(--primary-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                  <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
                 <p class="par" style="color: var(--text-variant)">No</p>
 </div>
-                <p class="par">How many questions?</p>
-                <input type="number">
+                <p class="par">How many questions (the maximum for one session, depending on settings, sessions can be reattempted. If more than entered questions, it will re-cycle through)?</p>
+                <input id="articleHowManyQuestions" type="number">
                 <p class="par">Minimum Accuracy?</p>
                 <p class="par" font-size="10px">Enter a value between 0 and 100. If 0, no minimum accuracy is required and students will only get one chance to complete the exercise.</p>
+                <input id="articleMinimumAccuracy" type="number">
                 </div>
-                </div>
-                </div>
-                </div>
+                </div>            </div>
                       </span>
                     </div>
       </div>
-      <div id="presetAssignmentPannel">
 
-      </div>
                     </span>
                   </span>
               </div>
@@ -760,5 +731,8 @@
 
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
         <script type="module" src="classroom-dashboard.js"></script>
       </html>

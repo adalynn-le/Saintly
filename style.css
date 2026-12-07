@@ -7440,3 +7440,8 @@ transform: rotate(-30deg)
 input[type="date"]::-webkit-calendar-picker-indicator {
   display: none !important;
 }
+.hl { 
+  background-color: var(--highlight-color);
+  color: var(--primary-color);
+  padding: 0 4px; 
+}
