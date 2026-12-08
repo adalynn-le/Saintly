@@ -153,6 +153,9 @@ overlay.addEventListener("click", function () {
     overlay.style.display = "none";
     accountTrue = false;
   }
+  document.querySelectorAll(".helpPannel").forEach((helpPannel) => {
+    helpPannel.style.display = "none";
+  });
 });
 helpBtn.addEventListener("click", function () {
   if (helpOn === true) {
@@ -843,4 +846,8 @@ function drawQuestionCards() {
   addQuestionCard.classList = "howworkcard";
   addQuestionCard.innerHTML = `<span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; flex: 1;">add_circle</span>`;
   document.getElementById("articleQuestionsSet").appendChild(addQuestionCard);
+  addQuestionCard.addEventListener("click", function () {
+    document.getElementById("addQuestionPannel").style.display = "block";
+    overlay.style.display = "block";
+  });
 }

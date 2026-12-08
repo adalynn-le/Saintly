@@ -574,6 +574,7 @@
                   <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
                 <p class="par" style="color: var(--text-variant)">No</p>
 </div>
+</div>
                 <p class="par">How many questions (the maximum for one session, depending on settings, sessions can be reattempted. If more than entered questions, it will re-cycle through)?</p>
                 <input id="articleHowManyQuestions" type="number">
                 <p class="par">Minimum Accuracy?</p>
@@ -589,6 +590,45 @@
                   </span>
               </div>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+      <div class="helpPannel" id="addQuestionPannel">
+<span id="tabsContainer" style="display: flex; flex-direction: row; justify-content: flex-start">
+  <button class="tab tabSelected" style="min-width: 200px;" id="createYourOwnQuestionTab">Create Your Own</button>  
+  <button class="tab" id="presetQuestionTab" style="min-width: 200px;">From Our Library</button>  
+</span>
+  <div id="createYourOwnQuestion">
+    <p class="par">Title</p>
+    <input type="text" id="createYourOwnQuestionTitle">
+    <p class="par">Text (renders LaTex)</p>
+    <textarea type="text" id="createYourOwnQuestionText">
+    <p class="par">Format</p>
+                  <div id="questionAnswerType"style="display: flex; flex-direction: column; gap: 10px">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <p class="par" style="color: var(--text-variant)">Free Response</p>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                <p class="par" style="color: var(--text-variant)">Multiple Choice</p>
+                </div>
+                <p class="par">Options</p>
+                  <div id="mcqAnswersContainer"style="display: flex; flex-direction: column; gap: 10px">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <p class="par" style="color: var(--text-variant)">Option 1</p>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">add_circle</span>
+                <p class="par" style="color: var(--text-variant-light)">Add a question</p>
+                </div>
+</div>
+<p class="par">Answer</p>
+<input type="text">
+
+<p class="par">Solution</p>
+<textarea></textarea>
+  </div>
+</span>
+      </div>
       <div class="helpPannel"  id="accountPannel">
         <div id="login">
           <h2 class="amc10subtitle ittyBitty">Welcome Back!</h2>
