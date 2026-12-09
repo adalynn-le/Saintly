@@ -590,8 +590,8 @@
                   </span>
               </div>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
-      <div class="helpPannel" id="addQuestionPannel">
-<span id="tabsContainer" style="display: flex; flex-direction: row; justify-content: flex-start">
+      <div class="helpPannel" id="addQuestionPannel" style="width: 75%; height: 75%; overflow: scroll">
+<span id="tabsContainerCreateQuestion" style="display: flex; flex-direction: row; justify-content: flex-start">
   <button class="tab tabSelected" style="min-width: 200px;" id="createYourOwnQuestionTab">Create Your Own</button>  
   <button class="tab" id="presetQuestionTab" style="min-width: 200px;">From Our Library</button>  
 </span>
@@ -599,7 +599,7 @@
     <p class="par">Title</p>
     <input type="text" id="createYourOwnQuestionTitle">
     <p class="par">Text (renders LaTex)</p>
-    <textarea type="text" id="createYourOwnQuestionText">
+    <textarea type="text" id="createYourOwnQuestionText"></textarea>
     <p class="par">Format</p>
                   <div id="questionAnswerType"style="display: flex; flex-direction: column; gap: 10px">
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
@@ -628,6 +628,20 @@
 <textarea></textarea>
   </div>
 </span>
+      </div>
+      <div  id="defaultQuestionPannel">
+        <input type="text" placeholder="Search" id="tagsSearchDefaultQuestionPannel">
+        <span id="defaultQuestionTagsContainer"style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px">
+    
+        </span>
+       <span id="defautlQuestionCardsContainer" style="width: 100%; display: flex; flex-direction: row; gap: 5px; flex-wrap: wrap">
+       </span> 
+       <span style="justify-content: center; align-content: center; align-self: center; justify-self: center; align-items: center; justify-items: center; display: flex; flex-direction: row; gap: 5px;"> 
+        <span class="material-symbols-rounded">arrow_left</span>
+        <p class="par">1 of 3</p>
+        <span class="material-symbols-rounded">arrow_right</span>
+        </span>
+      </div>
       </div>
       <div class="helpPannel"  id="accountPannel">
         <div id="login">

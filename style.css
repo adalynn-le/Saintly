@@ -4519,7 +4519,19 @@ input[type="range"]:focus {
   font-size: 1rem;
   outline: none;
 }
+#tagsSearchDefaultQuestionPannel{
+    width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-color);
+  background: var(--background-color);
+  color: var(--text-color);
+  font-family: 'National Park', sans-serif;
+  font-size: 1rem;
+  outline: none;
 
+}
 
 .volunteer-filters {
   display: flex;
@@ -7318,6 +7330,18 @@ transform: rotate(-30deg)
   border-radius: 30px;
   width: min-content;
   border: 3px solid var(--border-color)
+}
+#tabsContainerCreateQuestion{
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  background-color: var(--border-color-light);
+  gap: 10px;
+  padding: 5px;
+  border-radius: 30px;
+  width: min-content;
+  border: 3px solid var(--border-color)
+
 }
 .tab.tabSelected{
   color: white;
