@@ -9721,9 +9721,7 @@ const toggleBrightness = document.getElementById("brightness");
 let colorMode = "light";
 let colorModeTrue = localStorage.getItem("colorMode");
 if (colorModeTrue !== false) {
-  console.log("setting color mode");
   colorMode = colorModeTrue;
-  console.log(colorModeTrue);
   if (colorMode === "dark") {
     colorMode = "dark";
     document.documentElement.style.colorScheme = "dark";
@@ -9776,7 +9774,6 @@ toggleBrightness.addEventListener("click", function () {
     toggleBrightness.textContent = "sunny";
     localStorage.setItem("colorMode", colorMode);
   }
-  console.log(localStorage.getItem("colorMode"));
 });
 const helpPannel = document.getElementById("helpPannel");
 const { createClient } = window.supabase;
@@ -9832,6 +9829,7 @@ overlay.addEventListener("click", function () {
   document.querySelectorAll(".helpPannel").forEach((helpPannel) => {
     helpPannel.style.display = "none";
   });
+  overlay.style.display = "none";
 });
 helpBtn.addEventListener("click", function () {
   if (helpOn === true) {
@@ -9875,9 +9873,7 @@ async function loadUserStats(userId) {
   }
 
   if (profile) {
-    console.log(profile);
     let userProfile = profile[0];
-    console.log(userProfile.username);
     document.getElementById("username-display").innerHTML =
       userProfile.username;
     document.getElementById("btn-dashboard").innerHTML = userProfile.username;
@@ -9887,7 +9883,6 @@ async function loadUserStats(userId) {
 }
 const loginBtn = document.getElementById("btn-login");
 loginBtn.addEventListener("click", async () => {
-  console.log("clicked");
   const email = document.getElementById("login-email").value.trim();
   const password = document.getElementById("login-password").value;
   if (!email || !password) {
@@ -9917,7 +9912,6 @@ const logoutBtn = document.getElementById("btn-logout");
 
 logoutBtn.addEventListener("click", async () => {
   document.getElementById("login").style.display = "block";
-  console.log("logging out");
   const { error } = await supabase.auth.signOut();
 
   if (error) {
@@ -9996,7 +9990,6 @@ document.getElementById("btn-signup").addEventListener("click", async () => {
     return;
   }
 });
-console.log(supabase);
 
 supabase.auth.onAuthStateChange(async (event, session) => {
   const accountBtn = document.getElementById("accountBtn");
@@ -10009,13 +10002,8 @@ supabase.auth.onAuthStateChange(async (event, session) => {
   const deleteAccount = document.getElementById("btn-delete-account");
   const usernameDisplayModal = document.getElementById("btn-dashboard");
   if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
-    console.log(
-      "Secure adaptive practice session discovered for:",
-      session.user.email,
-    );
     if (logoutBtn) logoutBtn.style.display = "block";
     if (login) login.style.display = "none";
-    console.log("login goes invisible");
     if (createAccount) createAccount.style.display = "none";
     if (deleteAccount) deleteAccount.style.display = "block";
     if (usernameDisplayModal) usernameDisplayModal.style.display = "block";
@@ -10024,9 +10012,6 @@ supabase.auth.onAuthStateChange(async (event, session) => {
     resolveReady();
     loadClassroomCards();
   } else {
-    console.log(
-      "No user session found. Reverting adaptive practice to Guest defaults.",
-    );
     if (typeof runDiagnostic === "function") runDiagnostic();
 
     if (logoutBtn) logoutBtn.style.display = "none";
@@ -10423,15 +10408,16 @@ function dateToPlainText(dateString) {
 function toggleAssignmentFormat(format) {
   console.log(format);
   if (format == "Article") {
+    toggleAssignmentFormat(assignmentData.completionCriteria);
     document.getElementById("articleAssignmentInput").style.display = "block";
     document.getElementById("assignmentQuestionInput").style.display = "none";
     document.getElementById("articleTextPreview").style.display = "block";
   } else {
     console.log("Not an article");
     document.getElementById("articleAssignmentInput").style.display = "none";
-    document.getElementById("assignmentQuestionInput").style.display =
-      "block !important";
+    document.getElementById("assignmentQuestionInput").style.display = "block";
     document.getElementById("articleTextPreview").style.display = "none";
+    toggleCompletionCriteria();
   }
 }
 function toggleCompletionCriteria(completionCriteria) {
@@ -10480,6 +10466,8 @@ function toggleCompletionCriteria(completionCriteria) {
         });
       drawQuestionCards();
     }
+  } else {
+    document.getElementById("assignmentQuestionInput").style.display = "block";
   }
 }
 document
@@ -10508,7 +10496,7 @@ document
     });
   });
 function drawQuestionCards() {
-  document.getElementById("articleQuestionSet").innerHTML = "";
+  document.getElementById("articleQuestionsSet").innerHTML = "";
   assignmentData.questions.forEach((question) => {
     const questionCard = document.createElement("span");
     questionCard.classList = "howworkcard";
@@ -10565,15 +10553,29 @@ function updateCreateQuestionDisplays() {
       tag.classList = "saintly-tag";
       tag.innerHTML = topic.id;
       document.getElementById("defaultQuestionTagsContainer").appendChild(tag);
+      tag.addEventListener("click", function () {
+        tag.classList.toggle("saintly-tagOrange");
+        if (!searchedForTags.includes(topic)) {
+          searchedForTags.push(topic);
+        } else {
+          searchedForTags.splice(searchedForTags.indexOf(topic), 1);
+        }
+        filterQuestions();
+      });
     });
     let minRenderedIndex = 0;
     renderQuestions(minRenderedIndex);
   }
 }
 
-function renderQuestions(minRenderedIndex) {
-  allQuestions.forEach((question, index) => {
-    if (index <= minRenderedIndex + 5 && index > minRenderedIndex) {
+function renderQuestions(panel) {
+  console.log(filteredQuestions);
+  document.getElementById("defautlQuestionCardsContainer").innerHTML = "";
+  document.getElementById("defaultQuestionCardsCarousel").innerHTML =
+    `${panel + 1} of ${Math.ceil(filteredQuestions.length / 6)}`;
+  let minRenderedIndex = panel * 6;
+  filteredQuestions.forEach((question, index) => {
+    if (index <= minRenderedIndex + 6 && index > minRenderedIndex) {
       const card = document.createElement("span");
       card.classList = "howworkcard";
       card.style.width = "30%";
@@ -10591,4 +10593,91 @@ function renderQuestions(minRenderedIndex) {
       }
     }
   });
+  document
+    .getElementById("defaultQuestionCardsCarouselLeft")
+    .addEventListener("click", function () {
+      if (panel !== 0) {
+        renderQuestions(panel - 1);
+      } else {
+        renderQuestions(Math.ceil(filteredQuestions.length / 6) - 1);
+      }
+    });
+  document
+    .getElementById("defaultQuestionCardsCarouselRight")
+    .addEventListener("click", function () {
+      if (panel !== Math.ceil(filteredQuestions.length / 6) - 1) {
+        renderQuestions(panel + 1);
+      } else {
+        renderQuestions(0);
+      }
+    });
 }
+let filteredQuestions = [];
+document
+  .getElementById("tagsSearchDefaultQuestionPannel")
+  .addEventListener("input", function () {
+    filterQuestions();
+  });
+filteredQuestions.push(...allQuestions);
+function filterQuestions() {
+  filteredQuestions = [];
+  if (
+    document.getElementById("tagsSearchDefaultQuestionPannel").value == "" &&
+    searchedForTags.length == 0
+  ) {
+    filteredQuestions.push(...allQuestions);
+  } else {
+    allQuestions.forEach((question) => {
+      if (
+        question.title &&
+        question.text &&
+        question.topic &&
+        question.solution &&
+        document.getElementById("tagsSearchDefaultQuestionPannel").value !== ""
+      ) {
+        if (
+          question.title
+            .toLowerCase()
+            .includes(
+              document
+                .getElementById("tagsSearchDefaultQuestionPannel")
+                .value.toLowerCase(),
+            ) ||
+          question.text
+            .toLowerCase()
+            .includes(
+              document
+                .getElementById("tagsSearchDefaultQuestionPannel")
+                .value.toLowerCase(),
+            ) ||
+          question.topic
+            .toLowerCase()
+            .includes(
+              document
+                .getElementById("tagsSearchDefaultQuestionPannel")
+                .value.toLowerCase(),
+            ) ||
+          question.solution
+            .toLowerCase()
+            .includes(
+              document
+                .getElementById("tagsSearchDefaultQuestionPannel")
+                .value.toLowerCase(),
+            )
+        ) {
+          console.log(question);
+          filteredQuestions.push(question);
+        }
+      }
+      searchedForTags.forEach((tag) => {
+        if (question.topic == tag.id) {
+          if (!filteredQuestions.includes(question)) {
+            filteredQuestions.push(question);
+          }
+        }
+      });
+    });
+    renderQuestions(0);
+  }
+}
+let searchedForTags = [];
