@@ -10418,6 +10418,7 @@ function toggleAssignmentFormat(format) {
     document.getElementById("assignmentQuestionInput").style.display = "block";
     document.getElementById("articleTextPreview").style.display = "none";
     toggleCompletionCriteria();
+    drawQuestionCards();
   }
 }
 function toggleCompletionCriteria(completionCriteria) {
@@ -10591,6 +10592,11 @@ function renderQuestions(panel) {
       if (window.MathJax) {
         MathJax.typesetPromise([card.querySelector(".par")]).catch(() => {});
       }
+      card
+        .querySelectorAll(".start-practice")[0]
+        .addEventListener("click", function () {
+          previewQuestion(panel, question);
+        });
     }
   });
   document
@@ -10681,3 +10687,52 @@ function filterQuestions() {
   }
 }
 let searchedForTags = [];
+function previewQuestion(panel, question) {
+  document.getElementById("previewQuestionSolutionBox").style.display = "none";
+  document.getElementById("addQuestionPannel").style.display = "none";
+  document.getElementById("previewQuestionpannel").style.display = "block";
+  document
+    .getElementById("previewQuestionpannel")
+    .querySelector(".amc10title").innerHTML = question.title;
+  document.getElementById("previewQuestionText").innerHTML = question.text;
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("previewQuestionText"),
+    ]).catch(() => {});
+  }
+  if (question.type == "mc") {
+    document.getElementById("previewQuestionInput").style.display = "none";
+    document.getElementById("questionPreviewMCQContainer").innerHTML = "";
+    question.choices.forEach((choice) => {
+      const button = document.createElement("button");
+      button.disabled = false;
+      button.classList = "start-practice";
+      button.innerHTML = choice;
+      button.style.margin = "5px";
+      if (window.MathJax) {
+        MathJax.typesetPromise([button]).catch(() => {});
+      }
+      document
+        .getElementById("questionPreviewMCQContainer")
+        .appendChild(button);
+      button.addEventListener("click", function () {
+        const children = Array.from(
+          document.getElementById("questionPreviewMCQContainer").children,
+        );
+        console.log(children);
+        children.forEach((childButton) => {
+          childButton.disabled = true;
+        });
+        checkAnswer(button.innerHTML);
+      });
+    });
+  } else {
+    document.getElementById("checkAnswerPreviewQuestion").style.display =
+      "block";
+    document.getElementById("questionPreviewMCQContainer").innerHTML = "";
+    document.getElementById("previewQuestionInput").style.display = "block";
+  }
+}
+function checkAnswer(answer) {
+  console.log("checking answer");
+}
