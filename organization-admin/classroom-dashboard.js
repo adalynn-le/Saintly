@@ -10754,6 +10754,37 @@ function previewQuestion(panel, question) {
     .addEventListener("click", function () {
       renderQuestions(panel);
     });
+  document
+    .getElementById("forwardPreviewQuestion")
+    .addEventListener("click", function () {
+      let index = filteredQuestions.findIndex(
+        (questionElement) => questionElement.title == question.title,
+      );
+      if (index !== -1) {
+        if (index + 1 !== filteredQuestions.length) {
+          previewQuestion(panel, filteredQuestions[index + 1]);
+        } else {
+          previewQuestion(panel, filteredQuestions[0]);
+        }
+      }
+    });
+  document
+    .getElementById("backwardPreviewQuestion")
+    .addEventListener("click", function () {
+      let index = filteredQuestions.findIndex(
+        (questionElement) => questionElement.title == question.title,
+      );
+      if (index !== -1) {
+        if (index !== 0) {
+          previewQuestion(panel, filteredQuestions[index - 1]);
+        } else {
+          previewQuestion(
+            panel,
+            filteredQuestions[filteredQuestions.length - 1],
+          );
+        }
+      }
+    });
 }
 function checkAnswer(answer, question) {
   if (answer == question.answer) {
