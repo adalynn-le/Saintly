@@ -10701,6 +10701,8 @@ function previewQuestion(panel, question) {
     ]).catch(() => {});
   }
   if (question.type == "mc") {
+    document.getElementById("checkAnswerPreviewQuestion").style.display =
+      "none";
     document.getElementById("previewQuestionInput").style.display = "none";
     document.getElementById("questionPreviewMCQContainer").innerHTML = "";
     question.choices.forEach((choice) => {
@@ -10723,7 +10725,7 @@ function previewQuestion(panel, question) {
         children.forEach((childButton) => {
           childButton.disabled = true;
         });
-        checkAnswer(button.innerHTML);
+        checkAnswer(button.innerHTML, question);
       });
     });
   } else {
@@ -10733,6 +10735,16 @@ function previewQuestion(panel, question) {
     document.getElementById("previewQuestionInput").style.display = "block";
   }
 }
-function checkAnswer(answer) {
-  console.log("checking answer");
+function checkAnswer(answer, question) {
+  if (answer == question.answer) {
+    document.getElementById("previewQuestionSolutionBox").style.display =
+      "block";
+    document.getElementById("previewQuestionSolutionBox").innerHTML =
+      `<span class="material-symbols-rounded">check</span><b>Correct!</b>${question.solution}`;
+  } else {
+    document.getElementById("previewQuestionSolutionBox").style.display =
+      "block";
+    document.getElementById("previewQuestionSolutionBox").innerHTML =
+      `<span class="material-symbols-rounded">close</span><b>Incorrect</b>${question.solution}`;
+  }
 }
