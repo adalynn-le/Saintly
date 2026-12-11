@@ -10570,8 +10570,13 @@ function updateCreateQuestionDisplays() {
 }
 
 function renderQuestions(panel) {
-  console.log(filteredQuestions);
+  document.getElementById("addQuestionPannel").style.display = "block";
+  document.getElementById("createYourOwnQuestionTab").classList = "tab";
+  document.getElementById("presetQuestionTab").classList = "tab tabSelected";
+  document.getElementById("createYourOwnQuestion").style.display = "none";
+  document.getElementById("defaultQuestionPannel").style.display = "block";
   document.getElementById("defautlQuestionCardsContainer").innerHTML = "";
+  document.getElementById("previewQuestionpannel").style.display = "none";
   document.getElementById("defaultQuestionCardsCarousel").innerHTML =
     `${panel + 1} of ${Math.ceil(filteredQuestions.length / 6)}`;
   let minRenderedIndex = panel * 6;
@@ -10626,12 +10631,14 @@ document
   });
 filteredQuestions.push(...allQuestions);
 function filterQuestions() {
+  console.log(searchedForTags);
   filteredQuestions = [];
   if (
     document.getElementById("tagsSearchDefaultQuestionPannel").value == "" &&
     searchedForTags.length == 0
   ) {
     filteredQuestions.push(...allQuestions);
+    renderQuestions(0);
   } else {
     allQuestions.forEach((question) => {
       if (
@@ -10734,17 +10741,27 @@ function previewQuestion(panel, question) {
     document.getElementById("questionPreviewMCQContainer").innerHTML = "";
     document.getElementById("previewQuestionInput").style.display = "block";
   }
+  document
+    .getElementById("previewQuestionBackToSearch")
+    .addEventListener("click", function () {
+      renderQuestions(panel);
+    });
 }
 function checkAnswer(answer, question) {
   if (answer == question.answer) {
     document.getElementById("previewQuestionSolutionBox").style.display =
       "block";
     document.getElementById("previewQuestionSolutionBox").innerHTML =
-      `<span class="material-symbols-rounded">check</span><b>Correct!</b>${question.solution}`;
+      `<span class="material-symbols-rounded">check</span><b>Correct! </b>${question.solution}`;
   } else {
     document.getElementById("previewQuestionSolutionBox").style.display =
       "block";
     document.getElementById("previewQuestionSolutionBox").innerHTML =
-      `<span class="material-symbols-rounded">close</span><b>Incorrect</b>${question.solution}`;
+      `<span class="material-symbols-rounded">close</span><b>Incorrect </b>${question.solution}`;
+  }
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("previewQuestionSolutionBox"),
+    ]).catch(() => {});
   }
 }
