@@ -10736,6 +10736,14 @@ function previewQuestion(panel, question) {
       });
     });
   } else {
+    document
+      .getElementById("checkAnswerPreviewQuestion")
+      .addEventListener("click", function () {
+        checkAnswer(
+          document.getElementById("previewQuestionInput").value,
+          question,
+        );
+      });
     document.getElementById("checkAnswerPreviewQuestion").style.display =
       "block";
     document.getElementById("questionPreviewMCQContainer").innerHTML = "";
