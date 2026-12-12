@@ -10585,12 +10585,40 @@ function renderQuestions(panel) {
       const card = document.createElement("span");
       card.classList = "howworkcard";
       card.style.width = "30%";
-      card.innerHTML = `<h3 class="amc10subtitle ittyBitty">${question.title}</h3>
+      if (
+        !assignmentData.questions.some(
+          (questionElement) => questionElement.title === question.title,
+        )
+      ) {
+        card.innerHTML = `<h3 class="amc10subtitle ittyBitty">${question.title}</h3>
      <span class="saintly-tag">${question.topic}</span>
      <p class="par">${question.text}</p>
      <button class="start-practice">See This Question</button>
      <button class="start-practice">Add This Question</button>
      `;
+        card
+          .querySelectorAll(".start-practice")[1]
+          .addEventListener("click", function () {
+            assignmentData.questions.push(question);
+            renderQuestions(panel);
+          });
+      } else {
+        card.innerHTML = `<h3 class="amc10subtitle ittyBitty">${question.title}</h3>
+     <span class="saintly-tag">${question.topic}</span>
+     <p class="par">${question.text}</p>
+     <button class="start-practice">See This Question</button>
+     <button class="start-practice">Remove This Question</button>
+     `;
+        card
+          .querySelectorAll(".start-practice")[1]
+          .addEventListener("click", function () {
+            assignmentData.questions.splice(
+              assignmentData.questions.indexOf(assignmentData),
+              1,
+            );
+            renderQuestions(panel);
+          });
+      }
       document
         .getElementById("defautlQuestionCardsContainer")
         .appendChild(card);
@@ -10631,7 +10659,6 @@ document
   });
 filteredQuestions.push(...allQuestions);
 function filterQuestions() {
-  console.log(searchedForTags);
   filteredQuestions = [];
   if (
     document.getElementById("tagsSearchDefaultQuestionPannel").value == "" &&
