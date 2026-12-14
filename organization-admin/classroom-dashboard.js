@@ -10907,9 +10907,14 @@ function updateCreateQuestionDisplays() {
         const option = document.createElement("div");
         option.className = "option";
         option.style.cssText = "display: flex; flex-direction: row; gap: 10px;";
-        option.innerHTML = `<span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+        option.innerHTML = `<span style="color: var(--text-color" class="material-symbols-outlined onboardingModalIcon">delete</span><span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
                   <input placeholder="Option" class="par" style="color: var(--text-variant)">`;
         document.getElementById("mcqAnswersContainer").appendChild(option);
+        option
+          .querySelector(".material-symbols-outlined")
+          .addEventListener("click", function () {
+            document.getElementById("mcqAnswersContainer").removeChild(option);
+          });
         document
           .getElementById("mcqAnswersContainer")
           .querySelectorAll(".option")

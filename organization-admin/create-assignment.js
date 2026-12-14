@@ -221,8 +221,6 @@ if (deleteAccountBtn) {
     if (!session) return;
 
     const userId = session.user.id;
-
-    // 3. Clear their specific user row from your public profiles table
     const { error: dbError } = await supabase
       .from("profiles")
       .delete()
