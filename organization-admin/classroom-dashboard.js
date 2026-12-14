@@ -10535,39 +10535,6 @@ function loadCreateQuestionModal() {
       });
     });
 }
-function updateCreateQuestionDisplays() {
-  if (createQuestionMode === "Create Your Own") {
-    document.getElementById("createYourOwnQuestionTab").classList =
-      "tab tabSelected";
-    document.getElementById("presetQuestionTab").classList = "tab";
-    document.getElementById("createYourOwnQuestion").style.display = "block";
-    document.getElementById("defaultQuestionPannel").style.display = "none";
-  } else if (createQuestionMode == "From Our Library") {
-    document.getElementById("createYourOwnQuestionTab").classList = "tab";
-    document.getElementById("presetQuestionTab").classList = "tab tabSelected";
-    document.getElementById("createYourOwnQuestion").style.display = "none";
-    document.getElementById("defaultQuestionPannel").style.display = "block";
-    document.getElementById("tagsSearchDefaultQuestionPannel").value = "";
-    document.getElementById("defaultQuestionTagsContainer").innerHTML = "";
-    TOPIC_GLOSSARY.forEach((topic) => {
-      const tag = document.createElement("span");
-      tag.classList = "saintly-tag";
-      tag.innerHTML = topic.id;
-      document.getElementById("defaultQuestionTagsContainer").appendChild(tag);
-      tag.addEventListener("click", function () {
-        tag.classList.toggle("saintly-tagOrange");
-        if (!searchedForTags.includes(topic)) {
-          searchedForTags.push(topic);
-        } else {
-          searchedForTags.splice(searchedForTags.indexOf(topic), 1);
-        }
-        filterQuestions();
-      });
-    });
-    let minRenderedIndex = 0;
-    renderQuestions(minRenderedIndex);
-  }
-}
 
 function renderQuestions(panel) {
   document.getElementById("addQuestionPannel").style.display = "block";
@@ -10829,5 +10796,180 @@ function checkAnswer(answer, question) {
     MathJax.typesetPromise([
       document.getElementById("previewQuestionSolutionBox"),
     ]).catch(() => {});
+  }
+}
+function updateCreateQuestionDisplays() {
+  document.getElementById("createYourOwnQuestionTitle").value = "";
+  document.getElementById("createYourOwnQuestionText").value = "";
+  document.getElementById("createQuestionTextPreview").innerHTML = "";
+  document.getElementById("frqAnswerCreateYourOwnInput").value = "";
+  document.getElementById("createYourOwnSolution").value = "";
+  document.getElementById("createYourOwnQuestionError").innerHTML = "";
+  document.getElementById("addCustomSolutionPreview").innerHTML = "";
+  document.getElementById("answerPreview").innerHTML = "";
+  document.getElementById("mcqAnswerCreateYourOwn").innerHTML = `
+                <p class="par">Options</p>
+                  <div id="mcqAnswersContainer"style="display: flex; flex-direction: column; gap: 10px">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <input placeholder = "Option 1" class="par" style="color: var(--text-variant)"></input>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--text-variant)" class="onboardingModalIcon material-symbols-rounded">add_circle</span>
+                <p class="par" style="color: var(--text-variant)">Add an option</p>`;
+  if (createQuestionMode === "Create Your Own") {
+    document.getElementById("createYourOwnQuestionTab").classList =
+      "tab tabSelected";
+    document.getElementById("presetQuestionTab").classList = "tab";
+    document.getElementById("createYourOwnQuestion").style.display = "block";
+    document.getElementById("defaultQuestionPannel").style.display = "none";
+    let questionData = {};
+    questionData.type = "";
+    document
+      .getElementById("questionAnswerType")
+      .querySelectorAll(".option")
+      .forEach((option) => {
+        option.addEventListener("click", function () {
+          document
+            .getElementById("questionAnswerType")
+            .querySelectorAll(".option")
+            .forEach((optionEntry) => {
+              optionEntry.querySelector(".material-symbols-rounded").innerHTML =
+                "radio_button_unchecked";
+              optionEntry.querySelector(
+                ".material-symbols-rounded",
+              ).style.color = "var(--text-color)";
+            });
+          option.querySelector(".material-symbols-rounded").innerHTML =
+            "radio_button_checked";
+          option.querySelector(".material-symbols-rounded").style.color =
+            "var(--primary-color)";
+          if (option.querySelector(".par").innerHTML == "Multiple Choice") {
+            questionData.type = "mc";
+            document.getElementById("mcqAnswerCreateYourOwn").style.display =
+              "block";
+            document.getElementById("frqAnswerCreateYourOwn").style.display =
+              "none";
+          } else {
+            questionData.type = "";
+            document.getElementById("mcqAnswerCreateYourOwn").style.display =
+              "none";
+            document.getElementById("frqAnswerCreateYourOwn").style.display =
+              "block";
+            document
+              .getElementById("frqAnswerCreateYourOwnInput")
+              .addEventListener("input", function () {
+                document.getElementById("answerPreview").innerHTML = this.value;
+              });
+          }
+        });
+        document
+          .getElementById("questionAnswerType")
+          .querySelectorAll(".option")[0]
+          .click();
+        document
+          .getElementById("createYourOwnSolution")
+          .addEventListener("input", function () {
+            document.getElementById("addCustomSolutionPreview").innerHTML =
+              this.value;
+            if (window.MathJax) {
+              MathJax.typesetPromise([
+                document.getElementById("addCustomSolutionPreview"),
+              ]).catch(() => {});
+            }
+          });
+        document
+          .getElementById("createYourOwnQuestionText")
+          .addEventListener("input", function () {
+            document.getElementById("createQuestionTextPreview").innerHTML =
+              this.value;
+            if (window.MathJax) {
+              MathJax.typesetPromise([
+                document.getElementById("createQuestionTextPreview"),
+              ]).catch(() => {});
+            }
+          });
+        document
+          .getElementById("addCustomQuestion")
+          .addEventListener("click", function () {
+            if (document.getElementById("createQuestionTitle").value == "") {
+              document.getElementById("createYourOwnQuestionError").innerHTML =
+                "Please add a title";
+            } else if (
+              document.getElementById("createYourOwnQuestionText").value == ""
+            ) {
+              document.getElementById("createYourOwnQuestionError").innerHTML =
+                "Please add question text";
+            } else if (
+              document.getElementById("frqAnswerCreateYourOwnInput").value ==
+                "" &&
+              questionData.type !== "mc"
+            ) {
+              document.getElementById("createYourOwnQuestionError").innerHTML =
+                "Please add a valid answer";
+            } else if (
+              (document.getElementById("createYourOwnSolution").value = "")
+            ) {
+              document.getElementById("createYourOwnQuestionError").innerHTML =
+                "Please enter a valid solution";
+            } else {
+              questionData.title = document.getElementById(
+                "createQuestionTitle",
+              ).value;
+              questionData.text = document.getElementById(
+                "createYourOwnQuestionText",
+              ).value;
+              if (questionData.type == "mc") {
+                document
+                  .getElementById("questionAnswerType")
+                  .querySelectorAll(".option")
+                  .forEach((option) => {
+                    if (
+                      option.querySelector(".material-symbols-rounded")
+                        .innerHTML == "radio_button_unchecked"
+                    ) {
+                      questionData.answer == option.querySelector(".par").value;
+                    }
+                  });
+              } else {
+                questionData.answer = document.getElementById(
+                  "frqAnswerCreateYourOwnInput",
+                ).value;
+              }
+              questionData.solution = document.getElementById(
+                "createYourOwnSolution",
+              ).value;
+              assignmentData.questions.push(questionData);
+              document.getElementById("addQuestionPannel").style.display =
+                "none";
+              overlay.style.display = "none";
+              drawQuestionCards();
+            }
+          });
+      });
+  } else if (createQuestionMode == "From Our Library") {
+    document.getElementById("createYourOwnQuestionTab").classList = "tab";
+    document.getElementById("presetQuestionTab").classList = "tab tabSelected";
+    document.getElementById("createYourOwnQuestion").style.display = "none";
+    document.getElementById("defaultQuestionPannel").style.display = "block";
+    document.getElementById("tagsSearchDefaultQuestionPannel").value = "";
+    document.getElementById("defaultQuestionTagsContainer").innerHTML = "";
+    TOPIC_GLOSSARY.forEach((topic) => {
+      const tag = document.createElement("span");
+      tag.classList = "saintly-tag";
+      tag.innerHTML = topic.id;
+      document.getElementById("defaultQuestionTagsContainer").appendChild(tag);
+      tag.addEventListener("click", function () {
+        tag.classList.toggle("saintly-tagOrange");
+        if (!searchedForTags.includes(topic)) {
+          searchedForTags.push(topic);
+        } else {
+          searchedForTags.splice(searchedForTags.indexOf(topic), 1);
+        }
+        filterQuestions();
+      });
+    });
+    let minRenderedIndex = 0;
+    renderQuestions(minRenderedIndex);
   }
 }

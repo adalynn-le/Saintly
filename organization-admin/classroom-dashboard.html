@@ -618,10 +618,15 @@
   <button class="tab" id="presetQuestionTab" style="min-width: 200px;">From Our Library</button>  
 </span>
   <div id="createYourOwnQuestion">
-    <p class="par">Title</p>
+    <p class="par" style="color: red" id="createYourOwnQuestionError"></p>
+    <p class="par" id="createQuestionTitle">Title</p>
     <input type="text" id="createYourOwnQuestionTitle">
     <p class="par">Text (renders LaTex)</p>
     <textarea type="text" id="createYourOwnQuestionText"></textarea>
+    <span class="howworkcard">
+      <p class="par">Preview</p>
+      <p class="par" id="createQuestionTextPreview"></p>
+    </span>
     <p class="par">Format</p>
                   <div id="questionAnswerType"style="display: flex; flex-direction: column; gap: 10px">
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
@@ -632,25 +637,35 @@
                   <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
                 <p class="par" style="color: var(--text-variant)">Multiple Choice</p>
                 </div>
+                </div>
+                <div id="mcqAnswerCreateYourOwn" style="display: none">
                 <p class="par">Options</p>
                   <div id="mcqAnswersContainer"style="display: flex; flex-direction: column; gap: 10px">
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
                   <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
-                  <p class="par" style="color: var(--text-variant)">Option 1</p>
+                  <input placeholder = "Option 1" class="par" style="color: var(--text-variant)"></input>
                 </div>
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
-                  <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">add_circle</span>
-                <p class="par" style="color: var(--text-variant-light)">Add a question</p>
+                  <span style="color: var(--text-variant)" class="onboardingModalIcon material-symbols-rounded">add_circle</span>
+                <p class="par" style="color: var(--text-variant)">Add an option</p>
                 </div>
 </div>
+</div>
+<div id="frqAnswerCreateYourOwn">
 <p class="par">Answer</p>
-<input type="text">
-
+<input id="frqAnswerCreateYourOwnInput" type="text">
+</div>
 <p class="par">Solution</p>
-<textarea></textarea>
+
+<textarea id="createYourOwnSolution"></textarea>
+
+<div class="solution" >
+  <b class="par">Solution</b>
+  <div id="answerPreview"></div>
+  <div id="addCustomSolutionPreview"></div>
+</div>
+<button id="addCustomQuestion" class="start-practice">Add This Question</button>
   </div>
-</span>
-      </div>
       <div  id="defaultQuestionPannel">
         <input type="text" placeholder="Search" id="tagsSearchDefaultQuestionPannel">
         <span id="defaultQuestionTagsContainer"style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px">
@@ -663,6 +678,7 @@
         <p id="defaultQuestionCardsCarousel" class="par">1 of 3</p>
         <span id="defaultQuestionCardsCarouselRight"class="material-symbols-rounded">arrow_right</span>
         </span>
+      </div>
       </div>
       </div>
       <div class="helpPannel"  id="accountPannel">
