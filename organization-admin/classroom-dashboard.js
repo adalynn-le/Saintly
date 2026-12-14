@@ -10501,7 +10501,7 @@ function drawQuestionCards() {
   assignmentData.questions.forEach((question) => {
     const questionCard = document.createElement("span");
     questionCard.classList = "howworkcard";
-    questionCard.style.flex = "1";
+    questionCard.style.width = "45%";
     questionCard.innerHTML = `<h3 class="amc10subtitle ittyBitty">${question.title}</h3>
     <p class="par">${question.text}</p>`;
     document.getElementById("articleQuestionsSet").appendChild(questionCard);
@@ -10513,7 +10513,12 @@ function drawQuestionCards() {
   });
   const addQuestionCard = document.createElement("span");
   addQuestionCard.classList = "howworkcard";
-  addQuestionCard.innerHTML = `<span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; flex: 1;">add_circle</span>`;
+  addQuestionCard.style.width = "45%";
+  addQuestionCard.style.justifyContent = "center";
+  addQuestionCard.style.alignContent = "center";
+  addQuestionCard.style.justifyItems = "center";
+  addQuestionCard.style.alignItems = "center";
+  addQuestionCard.innerHTML = `<span class="material-symbols-rounded" style="color: var(--text-variant-light); font-size: 50px; text-align: center;">add_circle</span>`;
   document.getElementById("articleQuestionsSet").appendChild(addQuestionCard);
   addQuestionCard.addEventListener("click", function () {
     document.getElementById("addQuestionPannel").style.display = "block";
@@ -10567,6 +10572,7 @@ function renderQuestions(panel) {
           .querySelectorAll(".start-practice")[1]
           .addEventListener("click", function () {
             assignmentData.questions.push(question);
+            drawQuestionCards();
             renderQuestions(panel);
           });
       } else {
@@ -10821,6 +10827,81 @@ function updateCreateQuestionDisplays() {
                 </div>`;
   if (createQuestionMode === "Create Your Own") {
     document
+      .getElementById("addCustomQuestion")
+      .addEventListener("click", function () {
+        if (document.getElementById("createYourOwnQuestionTitle").value == "") {
+          document.getElementById("createYourOwnQuestionError").innerHTML =
+            "Please add a title";
+        } else if (
+          document.getElementById("createYourOwnQuestionText").value == ""
+        ) {
+          document.getElementById("createYourOwnQuestionError").innerHTML =
+            "Please add question text";
+        } else if (
+          document.getElementById("frqAnswerCreateYourOwnInput").value == "" &&
+          questionData.type !== "mc"
+        ) {
+          document.getElementById("createYourOwnQuestionError").innerHTML =
+            "Please add a valid answer";
+        } else if (
+          document.getElementById("createYourOwnSolution").value == ""
+        ) {
+          document.getElementById("createYourOwnQuestionError").innerHTML =
+            "Please enter a valid solution";
+        } else {
+          let empty = false;
+          if (questionData.type == "mc") {
+            document
+              .getElementById("mcqAnswersContainer")
+              .querySelectorAll(".option")
+              .forEach((option) => {
+                if (option.querySelector(".par").value == "") {
+                  document.getElementById(
+                    "createYourOwnQuestionError",
+                  ).innerHTML = "Please Enter a Valid Solution in Each Option";
+                  empty = true;
+                }
+              });
+          }
+          if (empty == false) {
+            questionData.text = document.getElementById(
+              "createYourOwnQuestionText",
+            ).value;
+            console.log(questionData.type);
+            if (questionData.type === "mc") {
+              document
+                .getElementById("mcqAnswersContainer")
+                .querySelectorAll(".option")
+                .forEach((option) => {
+                  if (
+                    option.querySelector(".material-symbols-rounded")
+                      .innerHTML == "radio_button_checked"
+                  ) {
+                    questionData.answer = option.querySelector(".par").value;
+                  }
+                });
+            } else {
+              questionData.answer = document.getElementById(
+                "frqAnswerCreateYourOwnInput",
+              ).value;
+            }
+            console.log(document.getElementById("createYourOwnSolution"));
+            questionData.solution = document.getElementById(
+              "createYourOwnSolution",
+            ).value;
+            questionData.title = document.getElementById(
+              "createYourOwnQuestionTitle",
+            ).value;
+            console.log(questionData);
+            assignmentData.questions.push(questionData);
+            document.getElementById("addQuestionPannel").style.display = "none";
+            overlay.style.display = "none";
+            drawQuestionCards();
+          }
+        }
+      });
+
+    document
       .getElementById("customQuestionAddAnOption")
       .addEventListener("click", function () {
         const option = document.createElement("div");
@@ -10922,81 +11003,6 @@ function updateCreateQuestionDisplays() {
               MathJax.typesetPromise([
                 document.getElementById("createQuestionTextPreview"),
               ]).catch(() => {});
-            }
-          });
-        document
-          .getElementById("addCustomQuestion")
-          .addEventListener("click", function () {
-            if (document.getElementById("createQuestionTitle").value == "") {
-              document.getElementById("createYourOwnQuestionError").innerHTML =
-                "Please add a title";
-            } else if (
-              document.getElementById("createYourOwnQuestionText").value == ""
-            ) {
-              document.getElementById("createYourOwnQuestionError").innerHTML =
-                "Please add question text";
-            } else if (
-              document.getElementById("frqAnswerCreateYourOwnInput").value ==
-                "" &&
-              questionData.type !== "mc"
-            ) {
-              document.getElementById("createYourOwnQuestionError").innerHTML =
-                "Please add a valid answer";
-            } else if (
-              (document.getElementById("createYourOwnSolution").value = "")
-            ) {
-              document.getElementById("createYourOwnQuestionError").innerHTML =
-                "Please enter a valid solution";
-            } else {
-              let empty = false;
-              if (questionData.type == "mc") {
-                document
-                  .getElementById("mcqAnswersContainer")
-                  .querySelectorAll(".option")
-                  .forEach((option) => {
-                    if (option.querySelector(".par").value == "") {
-                      document.getElementById(
-                        "createYourOwnQuestionError",
-                      ).innerHTML =
-                        "Please Enter a Valid Solution in Each Option";
-                      empty = true;
-                    }
-                  });
-              }
-              if (empty == false) {
-                questionData.title = document.getElementById(
-                  "createQuestionTitle",
-                ).value;
-                questionData.text = document.getElementById(
-                  "createYourOwnQuestionText",
-                ).value;
-                if (questionData.type == "mc") {
-                  document
-                    .getElementById("questionAnswerType")
-                    .querySelectorAll(".option")
-                    .forEach((option) => {
-                      if (
-                        option.querySelector(".material-symbols-rounded")
-                          .innerHTML == "radio_button_unchecked"
-                      ) {
-                        questionData.answer ==
-                          option.querySelector(".par").value;
-                      }
-                    });
-                } else {
-                  questionData.answer = document.getElementById(
-                    "frqAnswerCreateYourOwnInput",
-                  ).value;
-                }
-                questionData.solution = document.getElementById(
-                  "createYourOwnSolution",
-                ).value;
-                assignmentData.questions.push(questionData);
-                document.getElementById("addQuestionPannel").style.display =
-                  "none";
-                overlay.style.display = "none";
-                drawQuestionCards();
-              }
             }
           });
       });
