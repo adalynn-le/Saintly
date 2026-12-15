@@ -10510,6 +10510,9 @@ function drawQuestionCards() {
         () => {},
       );
     }
+    questionCard.addEventListener("click", function () {
+      previewSelectedQuestion(question);
+    });
   });
   const addQuestionCard = document.createElement("span");
   addQuestionCard.classList = "howworkcard";
@@ -10695,6 +10698,10 @@ function filterQuestions() {
 }
 let searchedForTags = [];
 function previewQuestion(panel, question) {
+  document.getElementById("previewQuestionBackToSearch").style.display =
+    "block";
+  document.getElementById("previewQuestionEdit").style.display = "none";
+  document.getElementById("removeThisQuestion").style.display = "none";
   document.getElementById("previewQuestionSolutionBox").style.display = "none";
   document.getElementById("addQuestionPannel").style.display = "none";
   document.getElementById("previewQuestionpannel").style.display = "block";
@@ -11035,5 +11042,211 @@ function updateCreateQuestionDisplays() {
     });
     let minRenderedIndex = 0;
     renderQuestions(minRenderedIndex);
+  }
+}
+function previewSelectedQuestion(question) {
+  document.getElementById("previewQuestionBackToSearch").style.display = "none";
+  document.getElementById("previewQuestionEdit").style.display = "block";
+  document.getElementById("removeThisQuestion").style.display = "block";
+  overlay.style.display = "block";
+  document.getElementById("previewQuestionSolutionBox").style.display = "none";
+  document.getElementById("addQuestionPannel").style.display = "none";
+  document.getElementById("previewQuestionpannel").style.display = "block";
+  document
+    .getElementById("removeThisQuestion")
+    .addEventListener("click", function () {
+      let index = assignmentData.questions.findIndex(
+        (questionElement) => questionElement.title == question.title,
+      );
+      if (index !== -1) {
+        assignmentData.questions.splice(index, 1);
+        drawQuestionCards();
+        overlay.click();
+      }
+    });
+  document
+    .getElementById("previewQuestionpannel")
+    .querySelector(".amc10title").innerHTML = question.title;
+  document.getElementById("previewQuestionText").innerHTML = question.text;
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("previewQuestionText"),
+    ]).catch(() => {});
+  }
+  if (question.type == "mc") {
+    document.getElementById("checkAnswerPreviewQuestion").style.display =
+      "none";
+    document.getElementById("previewQuestionInput").style.display = "none";
+    document.getElementById("questionPreviewMCQContainer").innerHTML = "";
+    question.choices.forEach((choice) => {
+      const button = document.createElement("button");
+      button.disabled = false;
+      button.classList = "start-practice";
+      button.innerHTML = choice;
+      button.style.margin = "5px";
+      if (window.MathJax) {
+        MathJax.typesetPromise([button]).catch(() => {});
+      }
+      document
+        .getElementById("questionPreviewMCQContainer")
+        .appendChild(button);
+      button.addEventListener("click", function () {
+        const children = Array.from(
+          document.getElementById("questionPreviewMCQContainer").children,
+        );
+        children.forEach((childButton) => {
+          childButton.disabled = true;
+        });
+        checkAnswer(button.innerHTML, question);
+      });
+    });
+  } else {
+    document
+      .getElementById("checkAnswerPreviewQuestion")
+      .addEventListener("click", function () {
+        checkAnswer(
+          document.getElementById("previewQuestionInput").value,
+          question,
+        );
+      });
+    document.getElementById("checkAnswerPreviewQuestion").style.display =
+      "block";
+    document.getElementById("questionPreviewMCQContainer").innerHTML = "";
+    document.getElementById("previewQuestionInput").style.display = "block";
+  }
+  document
+    .getElementById("previewQuestionEdit")
+    .addEventListener("click", function () {
+      editPreviewQuestion(question);
+    });
+  document
+    .getElementById("forwardPreviewQuestion")
+    .addEventListener("click", function () {
+      let index = assignmentData.questions.findIndex(
+        (questionElement) => questionElement.title == question.title,
+      );
+      if (index !== -1) {
+        if (index + 1 !== assignmentData.questions.length) {
+          previewSelectedQuestion(assignmentData.questions[index + 1]);
+        } else {
+          previewSelectedQuestion(assignmentData.questions[0]);
+        }
+      }
+    });
+  document
+    .getElementById("backwardPreviewQuestion")
+    .addEventListener("click", function () {
+      let index = assignmentData.questions.findIndex(
+        (questionElement) => questionElement.title == question.title,
+      );
+      if (index !== -1) {
+        if (index !== 0) {
+          previewSelectedQuestion(assignmentData.questions[index - 1]);
+        } else {
+          previewSelectedQuestion(
+            assignmentData.questions[assignmentData.questions.length - 1],
+          );
+        }
+      }
+    });
+}
+function editPreviewQuestion(question) {
+  document.getElementById("previewQuestionpannel").style.display = "none";
+  document.getElementById("editQuestionPannel").style.display = "block";
+  document.getElementById("editQuestionTitle").value = question.title;
+  document.getElementById("editQuestionText").value = question.text;
+  document
+    .getElementById("editQuestionText")
+    .addEventListener("input", function () {
+      document.getElementById("editQuestionTextPreview").innerHTML =
+        document.getElementById("editQuestionText").value;
+      if (window.MathJax) {
+        MathJax.typesetPromise(
+          [document.getElementById("editQuestionTextPreview")].catch(() => {}),
+        );
+      }
+    });
+  document.getElementById("editQuestionTextPreview").innerHTML =
+    document.getElementById("editQuestionText").value;
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("editQuestionTextPreview"),
+    ]).catch(() => {});
+  }
+  document.getElementById("editQuestionFrqAnswerInput").value = question.answer;
+  if (question.type == "mc") {
+    document
+      .getElementById("editQuestionAnswerType")
+      .querySelectorAll(".option")
+      .forEach((option) => {
+        if (option.querySelector(".par").innerHTML == "Multiple Choice") {
+          option.querySelector(".material-symbols-rounded").innerHTML =
+            "radio_button_checked";
+          option.querySelector(".material-symbols-rounded").style.color =
+            "var(--primary-color)";
+        } else {
+          option.querySelector(".material-symbols-rounded").innerHTML =
+            "radio_button_unchecked";
+          option.querySelector(".material-symbols-rounded").style.color =
+            "var(--text-color)";
+        }
+      });
+    document.getElementById("editQuestionMcqAnswer").style.display = "block";
+    document.getElementById("editQuestionFrqAnswer").style.display = "none";
+    document.getElementById("mcqAnswersContainer").innerHTML = "";
+    question.choices.forEach((choice) => {
+      const option = document.createElement("div");
+      option.classList = "option";
+      option.style.cssText = "display: flex; flex-direction: row; gap: 10px;";
+      option.innerHTML = `<span style="color: var(--text-color" class="material-symbols-outlined onboardingModalIcon">delete</span><span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                  <input placeholder="Option" class="par" style="color: var(--text-variant)">`;
+      option.querySelector(".par").value = choice;
+      document.getElementById("mcqAnswersContainer").appendChild(option);
+    });
+    document
+      .getElementById("mcqAnswersContainer")
+      .querySelectorAll(".option")
+      .forEach((option) => {
+        if (option.innerHTML == question.answer) {
+          option.querySelector(".material-symbols-rounded").innerHTML =
+            "radio_button_unchecked";
+          option.querySelector(".material-symbols-rounded").style.color =
+            "var(--primary-color)";
+        }
+      });
+  } else {
+    document
+      .getElementById("editQuestionAnswerType")
+      .querySelectorAll(".option")
+      .forEach((option) => {
+        if (option.querySelector(".par").innerHTML == "Free Response") {
+          option.querySelector(".material-symbols-rounded").innerHTML =
+            "radio_button_checked";
+          option.querySelector(".material-symbols-rounded").style.color =
+            "var(--primary-color)";
+        } else {
+          option.querySelector(".material-symbols-rounded").innerHTML =
+            "radio_button_unchecked";
+          option.querySelector(".material-symbols-rounded").style.color =
+            "var(--text-color)";
+        }
+      });
+    document.getElementById("editQuestionMcqAnswer").style.display = "none";
+    document.getElementById("editQuestionFrqAnswer").style.display = "block";
+  }
+  document.getElementById("editQuestionSolution").value = question.solution;
+  document.getElementById("editQuestionAnswerPreview").innerHTML =
+    question.answer;
+  document.getElementById("editQuestionSolutionPreview").innerHTML =
+    document.getElementById("editQuestionSolution").value;
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("editQuestionSolutionPreview"),
+    ]).catch(() => {});
+  }
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("editQuestionAnswerPreview").innerHTML,
+    ]).catch(() => {});
   }
 }

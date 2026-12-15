@@ -591,9 +591,60 @@
                   </span>
               </div>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+      <div style="max-height: 75%; overflow: scroll;" class="helpPannel" id="editQuestionPannel">
+        <h3 class="amc10subtitle ittyBitty">Edit Question</h3>
+        <p class="par">Title</p>
+        <input type="text" id="editQuestionTitle">
+        <p class="par">Text</p>
+        <textarea id="editQuestionText"></textarea>
+        <span class="howworkcard">
+          <p class="par">Preview</p>
+          <p class="par" id="editQuestionTextPreview"></p>
+        </span>
+          <p class="par">Format</p>
+                  <div id="editQuestionAnswerType"style="display: flex; flex-direction: column; gap: 10px">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <p class="par" style="color: var(--text-variant)">Free Response</p>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                <p class="par" style="color: var(--text-variant)">Multiple Choice</p>
+                </div>
+                </div>
+                <div id="editQuestionMcqAnswer" style="display: none">
+                <p class="par">Options</p>
+                  <div id="mcqAnswersContainer"style="display: flex; flex-direction: column; gap: 10px">
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
+                  <input placeholder = "Option" class="par" style="color: var(--text-variant)"></input>
+                </div>
+                </div>
+                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                  <span style="color: var(--text-variant)" class="onboardingModalIcon material-symbols-rounded">add_circle</span>
+                <p id="editQuestionAddAnswer" class="par" style="color: var(--text-variant)">Add an option</p>
+                </div>
+</div>
+<div id="editQuestionFrqAnswer"><p class="par">Answer</p>
+<input type="text" id="editQuestionFrqAnswerInput"></div>
+<p class="par">
+  Solution
+</p>
+<textarea id="editQuestionSolution">
+
+</textarea>
+<div class="solution">
+  <b>Solution</b>
+  <b id="editQuestionAnswerPreview">
+  </b>
+  <p class="par" id="editQuestionSolutionPreview"></p>
+</div>
+      </div>
       <div class="helpPannel" id="previewQuestionpannel">
         <h3 class="amc10subtitle ittyBitty" >Preview Question</h3>
         <button class="start-practice" id="previewQuestionBackToSearch">Back to Search</button>
+        <button class="start-practice" id="previewQuestionEdit">Edit This Question</button>
+        <button class="start-practice" id="removeThisQuestion">Remove This Question</button>
         <span style="display: flex; gap: 10px; flex-direction: row; justify-content: center; align-content: center; align-items: center;">
           <span id="backwardPreviewQuestion" style="font-size: 50px;" class="material-symbols-rounded">arrow_back</span>
         <span class="howworkcard">
