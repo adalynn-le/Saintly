@@ -10318,7 +10318,13 @@ function showView(name) {
 }
 render();
 let assignmentData = [];
+assignmentData.shuffleQuestions = true;
 function createAssignmentView(course) {
+  document
+    .getElementById("articleHowManyQuestions")
+    .addEventListener("input", function () {
+      showAssignmentPreviewQuestions();
+    });
   assignmentData = [];
   assignmentData.questions = [];
   document
@@ -10528,6 +10534,7 @@ function drawQuestionCards() {
     overlay.style.display = "block";
     loadCreateQuestionModal();
   });
+  showAssignmentPreviewQuestions();
 }
 let createQuestionMode = "Create Your Own";
 function loadCreateQuestionModal() {
@@ -11450,4 +11457,148 @@ function saveEdittedQuestion(questionData, question) {
   }
   overlay.click();
   drawQuestionCards();
+}
+function showAssignmentPreviewQuestions() {
+  if (assignmentData.shuffleQuestions == true) {
+    assignmentData.questions = shuffleQuestions(assignmentData.questions);
+  }
+  if (assignmentData.questions.length == 0) {
+    document.getElementById("assignmentPreviewQuestion").style.display = "none";
+  } else {
+    document.getElementById("assignmentPreviewQuestion").style.display =
+      "block";
+    document.getElementById("assignmentPreviewProgressContainer").innerHTML =
+      "";
+    if (!(document.getElementById("articleHowManyQuestions").value >= 1)) {
+      document.getElementById("articleHowManyQuestions").value =
+        assignmentData.questions.length;
+    }
+    for (
+      let i = 0;
+      i < document.getElementById("articleHowManyQuestions").value;
+      i++
+    ) {
+      const circle = document.createElement("div");
+      circle.style.cssText = `width: 15px; height: 15px; border-radius: 50%; background-color: var(--border-color)`;
+      document
+        .getElementById("assignmentPreviewProgressContainer")
+        .appendChild(circle);
+    }
+
+    let index = 0;
+    let question = assignmentData.questions[index];
+    loadAssignmentPreviewQuestions(question);
+  }
+}
+function loadAssignmentPreviewQuestions(question) {
+  document.getElementById("assignmentSolutionPreview").style.display = "none";
+  document.getElementById("assignmentNextPreview").style.display = "none";
+  document
+    .getElementById("assignmentPreviewQuestion")
+    .querySelector(".amc10subtitle").innerHTML = question.title;
+  document
+    .getElementById("assignmentPreviewQuestion")
+    .querySelector(".par").innerHTML = question.text;
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("assignmentPreviewQuestion"),
+    ]).catch(() => {});
+  }
+  document.getElementById("assignmentDataPreview").innerHTML = "";
+  if (question.type == "mc") {
+    document.getElementById("answerTextEntryAssignmentPreview").style.display =
+      "none";
+    document.getElementById("submitAssignmentPreview").style.display = "none";
+    question.choices.forEach((choice) => {
+      const button = document.createElement("button");
+      button.classList = "start-practice";
+      button.style.margin = "5px";
+      button.style.width = "fit-content";
+      button.style.alignSelf = "flex-start";
+      button.innerHTML = choice;
+      document.getElementById("assignmentDataPreview").appendChild(button);
+      if (window.MathJax) {
+        MathJax.typesetPromise([button]).catch(() => {});
+      }
+      button.addEventListener("click", function () {
+        checkAssignmentPreviewAnswer(choice, question);
+      });
+    });
+    document.getElementById("submitAssignmentPreview").style.display = "none";
+    document.getElementById("answerTextEntryAssignmentPreview").style.display =
+      "none";
+  } else {
+    document.getElementById("submitAssignmentPreview").style.display = "block";
+    document.getElementById("answerTextEntryAssignmentPreview").style.display =
+      "block";
+    document
+      .getElementById("submitAssignmentPreview")
+      .addEventListener("click", function () {
+        checkAssignmentPreviewAnswer(
+          document.getElementById("answerTextEntryAssignmentPreview").value,
+          question,
+        );
+      });
+  }
+  document.getElementById("assignmentSolutionPreview").style.display = "none";
+}
+function checkAssignmentPreviewAnswer(answer, question) {
+  document.getElementById("assignmentSolutionPreview").style.display = "block";
+  let index = assignmentData.questions.findIndex(
+    (questionElement) => questionElement.title == question.title,
+  );
+  if (answer == question.answer) {
+    document.getElementById("assignmentSolutionPreview").innerHTML =
+      `<b>Correct! ${question.answer}</b><p>${question.solution}</p>`;
+    if (index !== -1) {
+      document.getElementById("assignmentPreviewProgressContainer").children[
+        index
+      ].style.backgroundColor = "var(--primary-color)";
+    }
+  } else {
+    document.getElementById("assignmentSolutionPreview").innerHTML =
+      `<b>Incorrect ${question.answer}</b><p>${question.solution}</p>`;
+    if (index !== -1) {
+      document.getElementById("assignmentPreviewProgressContainer").children[
+        index
+      ].style.backgroundColor = "var(--accent-color)";
+    }
+  }
+  if (!(document.getElementById("articleHowManyQuestions").value >= 1)) {
+    document.getElementById("articleHowManyQuestions").value =
+      assignmentData.questions.length;
+  }
+  if (index < document.getElementById("articleHowManyQuestions").value - 1) {
+    document.getElementById("assignmentNextPreview").style.display = "block";
+    document
+      .getElementById("assignmentNextPreview")
+      .addEventListener("click", function () {
+        if (index !== assignmentData.questions.length - 1) {
+          console.log("here");
+          loadAssignmentPreviewQuestions(assignmentData.questions[index + 1]);
+        } else {
+          if (assignmentData.shuffleQuestions == true) {
+            assignmentData.questions = shufleQuestions(
+              assignmentData.questions,
+            );
+            loadAssignmentPreviewQuestions(assignmentData.questions[0]);
+          }
+        }
+      });
+  }
+  if (window.MathJax) {
+    MathJax.typesetPromise([
+      document.getElementById("assignmentSolutionPreview"),
+    ]).catch(() => {});
+  }
+}
+function shuffleQuestions(questions) {
+  const shuffled = [...questions];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
 }
