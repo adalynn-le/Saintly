@@ -11193,7 +11193,7 @@ function editPreviewQuestion(question) {
       });
     document.getElementById("editQuestionMcqAnswer").style.display = "block";
     document.getElementById("editQuestionFrqAnswer").style.display = "none";
-    document.getElementById("mcqAnswersContainer").innerHTML = "";
+    document.getElementById("mcqAnswersContainerEdit").innerHTML = "";
     question.choices.forEach((choice) => {
       const option = document.createElement("div");
       option.classList = "option";
@@ -11201,15 +11201,15 @@ function editPreviewQuestion(question) {
       option.innerHTML = `<span style="color: var(--text-color" class="material-symbols-outlined onboardingModalIcon">delete</span><span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
                   <input placeholder="Option" class="par" style="color: var(--text-variant)">`;
       option.querySelector(".par").value = choice;
-      document.getElementById("mcqAnswersContainer").appendChild(option);
+      document.getElementById("mcqAnswersContainerEdit").appendChild(option);
     });
     document
-      .getElementById("mcqAnswersContainer")
+      .getElementById("mcqAnswersContainerEdit")
       .querySelectorAll(".option")
       .forEach((option) => {
-        if (option.innerHTML == question.answer) {
+        if (option.querySelector(".par").value == question.answer) {
           option.querySelector(".material-symbols-rounded").innerHTML =
-            "radio_button_unchecked";
+            "radio_button_checked";
           option.querySelector(".material-symbols-rounded").style.color =
             "var(--primary-color)";
         }
@@ -11249,4 +11249,205 @@ function editPreviewQuestion(question) {
       document.getElementById("editQuestionAnswerPreview").innerHTML,
     ]).catch(() => {});
   }
+  document
+    .getElementById("editQuestionAddAnOption")
+    .addEventListener("click", function () {
+      const option = document.createElement("div");
+      option.classList = "option";
+      option.style.cssText = "display: flex; flex-direction: row; gap: 10px;";
+      option.innerHTML = `<span style="color: var(--text-color" class="material-symbols-outlined onboardingModalIcon">delete</span><span style="color: var(--text-color)" class="onboardingModalIcon material-symbols-rounded">radio_button_unchecked</span>
+                  <input placeholder="Option" class="par" style="color: var(--text-variant)">`;
+      document.getElementById("mcqAnswersContainerEdit").appendChild(option);
+      document
+        .getElementById("mcqAnswersContainerEdit")
+        .querySelectorAll(".option")
+        .forEach((option) => {
+          option
+            .querySelector(".material-symbols-outlined")
+            .addEventListener("click", function () {
+              if (
+                document
+                  .getElementById("mcqAnswersContainerEdit")
+                  .contains(option) == true
+              ) {
+                document
+                  .getElementById("mcqAnswersContainerEdit")
+                  .removeChild(option);
+              }
+              option.addEventListener("click", function () {
+                document
+                  .getElementById("mcqAnswersContainerEdit")
+                  .querySelectorAll(".option")
+                  .forEach((optionElement) => {
+                    optionElement.querySelector(
+                      "material-symbols-rounded",
+                    ).innerHTML = "radio_button_unchecked";
+                    optionElement.querySelector(
+                      ".material-symbols-rounded",
+                    ).style.color = "var(--text-color)";
+                  });
+                option.querySelector(".material-symbols-rounded").innerHTML =
+                  "radio_button_checked";
+                option.querySelector(".material-symbols-rounded").style.color =
+                  "var(--primary-color)";
+              });
+            });
+        });
+    });
+  document
+    .getElementById("mcqAnswersContainerEdit")
+    .querySelectorAll(".option")
+    .forEach((option) => {
+      option
+        .querySelector(".material-symbols-outlined")
+        .addEventListener("click", function () {
+          if (
+            document
+              .getElementById("mcqAnswersContainerEdit")
+              .contains(option) == true
+          ) {
+            document
+              .getElementById("mcqAnswersContainerEdit")
+              .removeChild(option);
+          }
+        });
+      option.addEventListener("click", function () {
+        document
+          .getElementById("mcqAnswersContainerEdit")
+          .querySelectorAll(".option")
+          .forEach((optionElement) => {
+            optionElement.querySelector(".material-symbols-rounded").innerHTML =
+              "radio_button_unchecked";
+            optionElement.querySelector(
+              ".material-symbols-rounded",
+            ).style.color = "var(--text-color)";
+          });
+        option.querySelector(".material-symbols-rounded").innerHTML =
+          "radio_button_checked";
+        option.querySelector(".material-symbols-rounded").style.color =
+          "var(--primary-color)";
+      });
+    });
+  document
+    .getElementById("editQuestionAnswerType")
+    .querySelectorAll(".option")
+    .forEach((option) => {
+      option.addEventListener("click", function () {
+        document
+          .getElementById("editQuestionAnswerType")
+          .querySelectorAll(".option")
+          .forEach((optionElement) => {
+            optionElement.querySelector(".material-symbols-rounded").innerHTML =
+              "radio_button_unchecked";
+            optionElement.querySelector(
+              ".material-symbols-rounded",
+            ).style.color = "var(--text-color)";
+          });
+        option.querySelector(".material-symbols-rounded").innerHTML =
+          "radio_button_checked";
+        option.querySelector(".material-symbols-rounded").style.color =
+          "var(--primary-color)";
+        if (option.querySelector(".par").innerHTML == "Multiple Choice") {
+          document.getElementById("editQuestionMcqAnswer").style.display =
+            "block";
+          document.getElementById("editQuestionFrqAnswer").style.display =
+            "none";
+        } else {
+          document.getElementById("editQuestionMcqAnswer").style.display =
+            "none";
+          document.getElementById("editQuestionFrqAnswer").style.display =
+            "block";
+        }
+      });
+    });
+  document
+    .getElementById("editQuestionSolution")
+    .addEventListener("input", function () {
+      document.getElementById("editQuestionSolutionPreview").innerHTML =
+        document.getElementById("editQuestionSolution").value;
+      if (window.MathJax) {
+        MathJax.typesetPromise([
+          document.getElementById("editQuestionSolutionPreview"),
+        ]).catch(() => {});
+      }
+    });
+  document
+    .getElementById("editQuestionSaveChanges")
+    .addEventListener("click", function () {
+      if (document.getElementById("editQuestionTitle").value == "") {
+        document.getElementById("editQuestionError").innerHTML =
+          "Please enter a valid title";
+      } else if (document.getElementById("editQuestionText").value == "") {
+        document.getElementById("editQuestionError").innerHTML =
+          "Please enter valid question text";
+      } else if (document.getElementById("editQuestionSolution").value == "") {
+        document.getElementById("editQuestionError").innerHTML =
+          "Please enter a valid solution";
+      } else {
+        let questionData = {};
+        document
+          .getElementById("editQuestionAnswerType")
+          .querySelectorAll(".option")
+          .forEach((option) => {
+            if (
+              (option.querySelector(".material-symbols-rounded").innerHTML =
+                "radio_button_checked")
+            ) {
+              if (option.querySelector(".par").innerHTML == "Multiple Choice") {
+                questionData.type = "mc";
+              } else {
+                questionData.type = "";
+              }
+            }
+          });
+        if (questionData.type == "mc") {
+          questionData.choices = [];
+          document
+            .getElementById("mcqAnswersContainerEdit")
+            .querySelectorAll(".option")
+            .forEach((option) => {
+              questionData.choices.push(option.querySelector(".par").value);
+              if (
+                option.querySelector(".material-symbols-rounded").innerHTML ==
+                "radio_button_checked"
+              ) {
+                questionData.answer = option.querySelector(".par").value;
+              }
+            });
+          if (!questionData.answer) {
+            document.getElementById("editQuestionError").innerHTML =
+              "Please enter an answer";
+          } else {
+            saveEdittedQuestion(questionData, question);
+          }
+        } else {
+          if (
+            document.getElementById("editQuestionFrqAnswerInput").value == ""
+          ) {
+            document.getElementById("editQuestionError").innerHTML =
+              "Please enter an answer";
+          } else {
+            questionData.answer = document.getElementById(
+              "editQuestionFrqAnswerInput",
+            ).value;
+            saveEdittedQuestion(questionData, question);
+          }
+        }
+      }
+    });
+  document.getElementById("editQuestionError").innerHTML = "";
+}
+function saveEdittedQuestion(questionData, question) {
+  questionData.title = document.getElementById("editQuestionTitle").value;
+  questionData.text = document.getElementById("editQuestionText").value;
+  questionData.solution = document.getElementById("editQuestionSolution").value;
+  const index = assignmentData.questions.findIndex(
+    (questionObject) => questionObject.title === question.title,
+  );
+
+  if (index !== -1) {
+    assignmentData.questions[index] = questionData;
+  }
+  overlay.click();
+  drawQuestionCards();
 }

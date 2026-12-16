@@ -592,6 +592,7 @@
               </div>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
       <div style="max-height: 75%; overflow: scroll;" class="helpPannel" id="editQuestionPannel">
+        <p class="par" style="color: red" id="editQuestionError"></p>
         <h3 class="amc10subtitle ittyBitty">Edit Question</h3>
         <p class="par">Title</p>
         <input type="text" id="editQuestionTitle">
@@ -614,13 +615,13 @@
                 </div>
                 <div id="editQuestionMcqAnswer" style="display: none">
                 <p class="par">Options</p>
-                  <div id="mcqAnswersContainer"style="display: flex; flex-direction: column; gap: 10px">
+                  <div id="mcqAnswersContainerEdit"style="display: flex; flex-direction: column; gap: 10px">
                 <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
                   <span style="color: var(--primary-color)"class="onboardingModalIcon material-symbols-rounded">radio_button_checked</span>
                   <input placeholder = "Option" class="par" style="color: var(--text-variant)"></input>
                 </div>
                 </div>
-                <div class="option" style="display: flex; flex-direction: row; gap: 10px;">
+                <div id = "editQuestionAddAnOption"class="option" style="display: flex; flex-direction: row; gap: 10px;">
                   <span style="color: var(--text-variant)" class="onboardingModalIcon material-symbols-rounded">add_circle</span>
                 <p id="editQuestionAddAnswer" class="par" style="color: var(--text-variant)">Add an option</p>
                 </div>
@@ -639,6 +640,7 @@
   </b>
   <p class="par" id="editQuestionSolutionPreview"></p>
 </div>
+<button class="start-practice" id="editQuestionSaveChanges">Save Changes</button>
       </div>
       <div class="helpPannel" id="previewQuestionpannel">
         <h3 class="amc10subtitle ittyBitty" >Preview Question</h3>
