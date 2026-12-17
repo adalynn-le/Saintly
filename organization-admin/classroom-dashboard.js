@@ -10320,6 +10320,7 @@ render();
 let assignmentData = [];
 assignmentData.shuffleQuestions = true;
 function createAssignmentView(course) {
+  document.getElementById("assignmentError").innerHTML = "none";
   document
     .getElementById("articleHowManyQuestions")
     .addEventListener("input", function () {
@@ -10406,6 +10407,66 @@ function createAssignmentView(course) {
     });
   assignmentData.completionCriteria = "Read Through";
   toggleCompletionCriteria(assignmentData.completionCriteria);
+  document.getElementById("assignmentArticleInput").value.trim();
+  document.getElementById("assignmentError").innerHTML = "";
+  document
+    .getElementById("publishAssignment")
+    .addEventListener("click", function () {
+      const dueDateValue = document.getElementById(
+        "assignmentDueDateInput",
+      ).value;
+      const dueDate = dueDateValue
+        ? new Date(`${dueDateValue}T00:00:00`)
+        : null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (document.getElementById("assignmentTitleInput").value.trim() === "") {
+        document.getElementById("assignmentError").textContent =
+          "Please enter a title";
+      } else if (
+        !dueDateValue ||
+        Number.isNaN(dueDate.getTime()) ||
+        dueDate < today
+      ) {
+        document.getElementById("assignmentError").textContent =
+          "Please enter a valid due date";
+      } else if (
+        assignmentData.format == "Article" &&
+        document.getElementById("assignmentArticleInput").value.trim() === ""
+      ) {
+        document.getElementById("assignmentError").textContent =
+          "Please enter valid article text";
+      } else if (
+        assignmentData.format == "Question Set Only" &&
+        assignmentData.questions.length < 1
+      ) {
+        document.getElementById("assignmentError").textContent =
+          "Please add at least one question";
+      } else if (
+        assignmentData.format == "Article" &&
+        assignmentData.completionCriteria == "Problem Set Completion" &&
+        assignmentData.questions.length < 1
+      ) {
+        document.getElementById("assignmentError").textContent =
+          "Please add at least one question";
+      } else if (
+        assignmentData.format == "Article" &&
+        assignmentData.completionCriteria == "Problem Set Completion" &&
+        document.getElementById("articleHowManyQuestions").value.trim() === ""
+      ) {
+        document.getElementById("assignmentError").textContent =
+          "Please specify how many questions";
+      } else if (
+        assignmentData.format == "Article" &&
+        assignmentData.completionCriteria == "Problem Set Completion" &&
+        document.getElementById("articleMinimumAccuracy").value.trim() === ""
+      ) {
+        document.getElementById("assignmentError").textContent =
+          "Please specify a minimum accuracy";
+      } else {
+        document.getElementById("assignmentError").textContent = "";
+      }
+    });
 }
 function dateToPlainText(dateString) {
   const [year, month, day] = dateString.split("-");
