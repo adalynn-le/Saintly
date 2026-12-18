@@ -10465,6 +10465,13 @@ function createAssignmentView(course) {
           "Please specify a minimum accuracy";
       } else {
         document.getElementById("assignmentError").textContent = "";
+        assignmentData.minQuestions = document.getElementById(
+          "articleHowManyQuestions",
+        ).value;
+        assignmentData.minAccuracy = document.getElementById(
+          "articleMinimumAccuracy",
+        ).value;
+        upsertAssignmentData();
       }
     });
 }
@@ -11662,4 +11669,22 @@ function shuffleQuestions(questions) {
   }
 
   return shuffled;
+}
+async function upsertAssignmentData() {
+  const { data, error } = await supabase
+    .from("assignments")
+    .insert({
+      title: assignmentData.title,
+      description: assignmentData.description,
+      due_date: assignmentData.dueDate,
+      format: assignmentData.format,
+      questions: assignmentData.questions ?? null,
+      article_text: assignmentData.articleText ?? null,
+      minimum_questions: assignmentData.minQuestions ?? null,
+      minimum_accuracy: parseInt(assignmentData.minAccuracy) ?? null,
+      shuffle_questions: parseInt(assignmentData.shuffleQuestions) ?? null,
+    })
+    .select();
+  if (error) console.error(error);
+  if (data) console.log(data);
 }
