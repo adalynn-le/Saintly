@@ -10464,14 +10464,29 @@ function createAssignmentView(course) {
         document.getElementById("assignmentError").textContent =
           "Please specify a minimum accuracy";
       } else {
+        if (
+          document.getElementById("articleHowManyQuestions").value == "" ||
+          document.getElementById("articleHowManyQuestions").value == `\(\)`
+        ) {
+          assignmentData.minQuestions = 0;
+        } else {
+          assignmentData.minQuestions = document.getElementById(
+            "articleHowManyQuestions",
+          ).value;
+        }
         document.getElementById("assignmentError").textContent = "";
-        assignmentData.minQuestions = document.getElementById(
-          "articleHowManyQuestions",
-        ).value;
-        assignmentData.minAccuracy = document.getElementById(
-          "articleMinimumAccuracy",
-        ).value;
-        upsertAssignmentData();
+
+        if (
+          document.getElementById("articleMinimumAccuracy").value == "" ||
+          document.getElementById("articleMinimumAccuracy").value == `\(\)`
+        ) {
+          assignmentData.minAccuracy = 0;
+        } else {
+          assignmentData.minAccuracy = document.getElementById(
+            "articleMinimumAccuracy",
+          ).value;
+        }
+        upsertAssignmentData(course);
       }
     });
 }
@@ -11670,7 +11685,8 @@ function shuffleQuestions(questions) {
 
   return shuffled;
 }
-async function upsertAssignmentData() {
+async function upsertAssignmentData(course) {
+  console.log(assignmentData);
   const { data, error } = await supabase
     .from("assignments")
     .insert({
@@ -11681,10 +11697,38 @@ async function upsertAssignmentData() {
       questions: assignmentData.questions ?? null,
       article_text: assignmentData.articleText ?? null,
       minimum_questions: assignmentData.minQuestions ?? null,
-      minimum_accuracy: parseInt(assignmentData.minAccuracy) ?? null,
+      minimum_accuracy: parseInt(assignmentData.minAccuracy) ?? n0,
       shuffle_questions: parseInt(assignmentData.shuffleQuestions) ?? null,
     })
     .select();
   if (error) console.error(error);
-  if (data) console.log(data);
+  if (data) {
+    const truncated = {
+      id: data.id,
+      title: data.title,
+      dueDate: data.dueDate,
+      completion: null,
+      accuracy: null,
+    };
+    if (course.assignments) {
+      course.assignments.push(truncated);
+    } else {
+      course.assignments = [];
+      course.assignments.push(truncated);
+    }
+    upsertAssignmentDataToCourses(course);
+  }
+}
+async function upsertAssignmentDataToCourses(course) {
+  console.log(course);
+  const { data, error } = await supabase
+    .from("classrooms")
+    .update({ assignments: course.assignments })
+    .eq("id", course.id);
+  if (error) {
+    console.error(error);
+  }
+  if (data) {
+    console.log(data);
+  }
 }
