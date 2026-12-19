@@ -10047,7 +10047,6 @@ if (resetBtn) {
 }
 function loadClassroomCards() {
   document.getElementById("classroomsCardsContainer").innerHTML = "";
-  console.log(courses);
   courses.forEach((course) => {
     const card = document.createElement("span");
     card.classList = "howworkcard";
@@ -10086,7 +10085,6 @@ function getAverageCompletion(students) {
   students.forEach((student) => {
     sum += student.completion;
   });
-  console.log((sum * 100) / students.length);
   if (students.length == 0) {
     return 0;
   } else {
@@ -10094,7 +10092,7 @@ function getAverageCompletion(students) {
   }
 }
 function showDashboardView(course) {
-  console.log(course.tags);
+  console.log("course: ", course);
   document.getElementById("cardsView").style.display = "none";
   document.getElementById("dashboardView").style.display = "block";
   document.getElementById("dashboardTitle").innerHTML = course.title;
@@ -10125,6 +10123,7 @@ function getUpcomingAssignments(assignments) {
 }
 function loadAssignmentsDisplay(assignments) {
   const upcomingAssignments = getUpcomingAssignments(assignments);
+  console.log("Upcoming Assignments:", upcomingAssignments);
   document.getElementById("dashboardAssignmentsGrid").innerHTML = "";
   if (upcomingAssignments.length == 0) {
     document.getElementById("dashboardAssignmentsGrid").innerHTML =
@@ -10265,7 +10264,6 @@ function loadStudentsDisplay(students) {
 let resolveReady;
 const ready = new Promise((r) => (resolveReady = r));
 function newAssignment(id) {
-  console.log("new assignment view");
   showView("newAssignment");
   const course = courses.find((c) => String(c.id) === id);
   if (!course) return go("/");
@@ -10277,7 +10275,7 @@ function analyticsView(id) {
   ready.then(() => {
     const course = courses.find((c) => String(c.id) === id);
     if (!course) return go("/");
-
+    console.log(course.assignments);
     document.getElementById("dashboardTitle").innerHTML = course.title;
     document.getElementById("dashboardTagsContainer").innerHTML = "";
     (course.tags || []).forEach((tag) => {
@@ -10487,6 +10485,8 @@ function createAssignmentView(course) {
           ).value;
         }
         upsertAssignmentData(course);
+        showDashboardView(course);
+        go("/classrooms/" + course.id);
       }
     });
 }
@@ -11686,7 +11686,6 @@ function shuffleQuestions(questions) {
   return shuffled;
 }
 async function upsertAssignmentData(course) {
-  console.log(assignmentData);
   const { data, error } = await supabase
     .from("assignments")
     .insert({
@@ -11704,12 +11703,13 @@ async function upsertAssignmentData(course) {
   if (error) console.error(error);
   if (data) {
     const truncated = {
-      id: data.id,
-      title: data.title,
-      dueDate: data.dueDate,
+      id: data[0].id,
+      title: data[0].title,
+      dueDate: data[0].due_date,
       completion: null,
       accuracy: null,
     };
+    console.log("Truncated:", truncated);
     if (course.assignments) {
       course.assignments.push(truncated);
     } else {
@@ -11720,7 +11720,6 @@ async function upsertAssignmentData(course) {
   }
 }
 async function upsertAssignmentDataToCourses(course) {
-  console.log(course);
   const { data, error } = await supabase
     .from("classrooms")
     .update({ assignments: course.assignments })
@@ -11731,4 +11730,5 @@ async function upsertAssignmentDataToCourses(course) {
   if (data) {
     console.log(data);
   }
+  loadAssignmentsDisplay(course.assignments);
 }
