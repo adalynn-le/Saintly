@@ -436,6 +436,7 @@ function showConfirmationPannel(course) {
                 if (error) {
                   console.error(error);
                 }
+                upsertStudentJoinData(course);
                 document.getElementById("confirmationDisplay").style.display =
                   "none";
                 document.getElementById("finalDisplay").style.display = "flex";
@@ -448,4 +449,22 @@ function showConfirmationPannel(course) {
         }
       }
     });
+}
+async function upsertStudentJoinData(course) {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (!session) return;
+
+  const userId = session.user.id;
+  let courseId = course.id;
+
+  const { error } = await supabase.rpc("add_course_to_user", {
+    user_id: userId,
+    course_id: courseId,
+  });
+
+  if (error) {
+    console.error(error);
+  }
 }
