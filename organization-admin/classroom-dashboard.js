@@ -11814,6 +11814,19 @@ function showStudentDashboard(course) {
     });
     studentCard.appendChild(studentTags);
     if (!student.tags.includes("pending")) {
+      const remove = document.createElement("div");
+      remove.style.cssText = `grid-column: 2/15; grid-row: 4/5; display: flex; flex-direction: row; gap: 10px; align-content: space-between; padding: 2px`;
+      remove.innerHTML = `<span class = "studentsDisplaylistPendingDeny"><span class="material-symbols-rounded"  >close</span></span>`;
+      studentCard.appendChild(remove);
+      remove.addEventListener("click", function () {
+        course.students.splice(
+          course.students.indexOf(
+            (studentElement) => studentElement.name == student.name,
+          ),
+          1,
+        );
+        upsertStudentDataToCourses(course);
+      });
       document.getElementById("studentsDisplayList").appendChild(studentCard);
     } else {
       const approveDeny = document.createElement("div");
