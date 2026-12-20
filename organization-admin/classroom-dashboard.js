@@ -10109,7 +10109,7 @@ function showDashboardView(course) {
     course.description;
   document.getElementById("joinCodeDisplay").innerHTML =
     "Join Code: " + course.join_code;
-  loadAssignmentsDisplay(course.assignments);
+  loadAssignmentsDisplay(getUpcomingAssignments(course.assignments));
   loadStudentsDisplay(course.students);
 }
 function getUpcomingAssignments(assignments) {
@@ -10121,9 +10121,8 @@ function getUpcomingAssignments(assignments) {
   });
   return upcomingAssignments;
 }
-function loadAssignmentsDisplay(assignments) {
-  const upcomingAssignments = getUpcomingAssignments(assignments);
-  console.log("Upcoming Assignments:", upcomingAssignments);
+
+function loadAssignmentsDisplay(upcomingAssignments) {
   document.getElementById("dashboardAssignmentsGrid").innerHTML = "";
   if (upcomingAssignments.length == 0) {
     document.getElementById("dashboardAssignmentsGrid").innerHTML =
@@ -10161,7 +10160,7 @@ display: flex;
       .getElementById("dashboardAssignmentsGrid")
       .appendChild(dashboardAssignmentDate);
 
-    assignments.forEach((assignment) => {
+    upcomingAssignments.forEach((assignment) => {
       const assignmentTitle = document.createElement("par");
       assignmentTitle.classList = "par";
       assignmentTitle.innerHTML = `${assignment.title}`;
@@ -10293,7 +10292,18 @@ function analyticsView(id) {
     document.getElementById("joinCodeDisplay").innerHTML =
       "Join Code: " + course.join_code;
 
-    loadAssignmentsDisplay(course.assignments);
+    loadAssignmentsDisplay(getUpcomingAssignments(course.assignments));
+    document
+      .getElementById("seeAllAssignmentsToggle")
+      .addEventListener("click", function () {
+        if (this.innerHTML == "See All Assignments") {
+          this.innerHTML = "See Upcoming Assignments";
+          loadAssignmentsDisplay(course.assignments);
+        } else {
+          this.innerHTML = "See All Assignments";
+          loadAssignmentsDisplay(getUpcomingAssignments(course.assignments));
+        }
+      });
     loadStudentsDisplay(course.students);
     document
       .getElementById("createAssignment")
@@ -10318,6 +10328,11 @@ render();
 let assignmentData = [];
 assignmentData.shuffleQuestions = true;
 function createAssignmentView(course) {
+  document
+    .getElementById("backToAnalyticsView")
+    .addEventListener("click", function () {
+      go("/classrooms/" + course.id);
+    });
   document.getElementById("assignmentError").innerHTML = "none";
   document
     .getElementById("articleHowManyQuestions")
@@ -11730,5 +11745,5 @@ async function upsertAssignmentDataToCourses(course) {
   if (data) {
     console.log(data);
   }
-  loadAssignmentsDisplay(course.assignments);
+  loadAssignmentsDisplay(getUpcomingAssignments(course.assignments));
 }
