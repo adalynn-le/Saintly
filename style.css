@@ -7469,3 +7469,43 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: var(--primary-color);
   padding: 0 4px; 
 }
+.studentsDisplayListPendingApprove{
+  background-color: var(--highlight-color);
+  height: 30px;
+  width: 30px;
+  text-align: center !important; 
+  text-justify: center;
+  border-radius:15px;
+  align-content: center;
+  justify-items: center;
+  display: flex;
+  flex-direction: row;
+  padding-left: 3px;
+  padding-top: 3px;
+}
+.studentsDisplayListPendingApprove:hover{
+  background-color: var(--highlight-color-orange)
+}
+.studentsDisplayListPendingApprove:hover .material-symbols-rounded{
+  color: var(--accent-color) !important;
+}
+.studentsDisplaylistPendingDeny{
+  background-color: var(--highlight-color);
+  height: 30px;
+  width: 30px;
+  text-align: center !important; 
+  text-justify: center;
+  border-radius:15px;
+  align-content: center;
+  justify-items: center;
+  display: flex;
+  flex-direction: row;
+  padding-left: 3px;
+  padding-top: 3px;
+}
+.studentsDisplaylistPendingDeny:hover{
+  background-color: var(--highlight-color-orange)
+}
+.studentsDisplaylistPendingDeny:hover .material-symbols-rounded{
+  color: var(--accent-color) !important;
+}

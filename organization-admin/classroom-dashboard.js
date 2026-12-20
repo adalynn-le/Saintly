@@ -9678,6 +9678,7 @@ const routes = [
   [/^\/$/, cardsView],
   [/^\/classrooms\/([\w-]+)$/, analyticsView],
   [/^\/newAssignment\/([\w-]+)$/, newAssignment],
+  [/^\/students\/([\w-]+)$/, studentDashboard],
 ];
 marked.use({
   extensions: [
@@ -10310,6 +10311,11 @@ function analyticsView(id) {
       .addEventListener("click", function () {
         go("/newAssignment/" + course.id);
       });
+    document
+      .getElementById("seeStudentDashboard")
+      .addEventListener("click", function () {
+        go("/students/" + course.id);
+      });
   });
 }
 function cardsView() {
@@ -10323,6 +10329,8 @@ function showView(name) {
     name === "dashboard" ? "block" : "none";
   document.getElementById("newAssignmentView").style.display =
     name === "newAssignment" ? "block" : "none";
+  document.getElementById("studentsDashboard").style.display =
+    name === "studentsDashboard" ? "block" : "none";
 }
 render();
 let assignmentData = [];
@@ -11746,4 +11754,105 @@ async function upsertAssignmentDataToCourses(course) {
     console.log(data);
   }
   loadAssignmentsDisplay(getUpcomingAssignments(course.assignments));
+}
+function studentDashboard(id) {
+  let course =
+    courses[courses.findIndex((courseElement) => courseElement.id == id)];
+  showView("studentsDashboard");
+  if (!course) return go("/");
+  showStudentDashboard(course);
+}
+function showStudentDashboard(course) {
+  document.getElementById("studentsDashboard").style.display = "block";
+  if (course.students.some((student) => student.tags.includes("pending"))) {
+    document.getElementById("studentsDashboard").innerHTML =
+      `<div style="display: flex; flex-direction: row; gap: 10">
+      <span class="howworkcard" style="flex: 1">
+        <h3 class="amc10subtitle ittyBitty">Students</h3>
+          <div style="display: flex; flex-direction: column; gap: 25px;" id="studentsDisplayList"></div>
+      </span>
+      <span class="howworkcard" style="flex: 1; width: 75%">
+        <h3 class="amc10subtitle ittyBitty">Pending Students</h3>
+          <div id="pendingStudentsDisplayList"></div>
+    </div>`;
+  } else {
+    document.getElementById("studentsDashboard").innerHTML =
+      `      <span class="howworkcard" style="flex: 1">
+        <h3 class="amc10subtilte ittyBitty">Students</h3>
+          <div style="display: flex; flex-direction: column; gap: 25px;" id="studentsDisplayList"></div>
+      </span>`;
+  }
+  course.students.forEach((student) => {
+    const studentCard = document.createElement("div");
+    studentCard.style.cssText = `display: grid; grid-template-columns: repeat(15, 1fr); width: fit-content grid-template-rows: repeat(4, 1fr);column-gap: 20px; `;
+    const icon = document.createElement("span");
+    icon.classList = "material-symbols-outlined";
+    ((icon.style.cssText =
+      "grid-column: 1/2; grid-row: 1/4; font-size: 50px; color: var(--text-color) !important;"),
+      (icon.innerHTML = "account_circle"));
+    studentCard.appendChild(icon);
+    const studentName = document.createElement("span");
+    studentName.style.cssText =
+      "grid-column: 2/5; grid-row: 1/2; font-size: 20px; color: var(--text-color); font-weight: 400; text-wrap: nowrap; text-justify: left; ";
+    studentName.innerHTML = student.name;
+    studentCard.appendChild(studentName);
+    const studentDescription = document.createElement("span");
+    studentDescription.style.cssText =
+      "grid-column: 2/15; grid-row: 2/3; font-size: 15px; color: var(--text-variant-light); font-weight: 300; text-wrap: nowrap; text-justify: left";
+    studentDescription.innerHTML = `${student.completion}% Completion • ${student.accuracy}% Accuracy`;
+    studentCard.appendChild(studentDescription);
+    const studentTags = document.createElement("span");
+    studentTags.style.cssText =
+      "grid-column: 2/15; grid-row: 3/4; display: flex; flex-direction: row; gap: 5px; align-content: left";
+    student.tags.forEach((tag) => {
+      const tagSpan = document.createElement("span");
+      tagSpan.classList = "saintly-tagOrange";
+      tagSpan.innerHTML = tag;
+      studentTags.appendChild(tagSpan);
+      tagSpan.style.padding = "1px 7px";
+      tagSpan.style.fontSize = "12px";
+    });
+    studentCard.appendChild(studentTags);
+    if (!student.tags.includes("pending")) {
+      document.getElementById("studentsDisplayList").appendChild(studentCard);
+    } else {
+      const approveDeny = document.createElement("div");
+      approveDeny.style.cssText = `grid-column: 2/15; grid-row: 4/5; display: flex; flex-direction: row; gap: 10px; align-content: space-between; padding: 2px`;
+      approveDeny.innerHTML = `<span class="studentsDisplayListPendingApprove"><span class="material-symbols-rounded">check</span></span><span class = "studentsDisplaylistPendingDeny"><span class="material-symbols-rounded"  >close</span></span>`;
+      studentCard.appendChild(approveDeny);
+      document
+        .getElementById("pendingStudentsDisplayList")
+        .appendChild(studentCard);
+      studentCard
+        .querySelector(".studentsDisplayListPendingApprove")
+        .addEventListener("click", function () {
+          student.tags = [];
+          upsertStudentDataToCourses(course);
+        });
+      studentCard
+        .querySelector(".studentsDisplaylistPendingDeny")
+        .addEventListener("click", function () {
+          course.students.splice(
+            course.students.indexOf(
+              (studentElement) => studentElement.name == student.name,
+            ),
+            1,
+          );
+          upsertStudentDataToCourses(course);
+        });
+    }
+  });
+}
+async function upsertStudentDataToCourses(course) {
+  const { data, error } = await supabase
+    .from("classrooms")
+    .update({ students: course.students })
+    .eq("id", course.id);
+  if (error) {
+    console.error(error);
+  }
+  if (data) {
+    console.log(data);
+  }
+  showStudentDashboard(course);
 }
