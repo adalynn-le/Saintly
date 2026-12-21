@@ -10316,6 +10316,11 @@ function analyticsView(id) {
       .addEventListener("click", function () {
         go("/students/" + course.id);
       });
+    document
+      .getElementById("seeAllStudents")
+      .addEventListener("click", function () {
+        go("/students/" + course.id);
+      });
   });
 }
 function cardsView() {
@@ -11860,6 +11865,7 @@ function showStudentDashboard(course) {
           ),
           1,
         );
+        removeStudentFromClassroomLocal(course, student.id);
         upsertStudentDataToCourses(course);
       });
       document.getElementById("studentsDisplayList").appendChild(studentCard);
@@ -11875,6 +11881,7 @@ function showStudentDashboard(course) {
         .querySelector(".studentsDisplayListPendingApprove")
         .addEventListener("click", function () {
           student.tags = [];
+          addStudentToClassroomPermanentLocal(course, student.id);
           upsertStudentDataToCourses(course);
         });
       studentCard
@@ -11904,6 +11911,41 @@ async function upsertStudentDataToCourses(course) {
     console.log(data);
   }
   showStudentDashboard(course);
+}
+async function addStudentToClassroomPermanentLocal(course, studentId) {
+  const { data, error } = await supabase
+    .from("students")
+    .select("*")
+    .eq("id", studentId)
+    .single();
+
+  if (error) {
+    console.error("select student:", error);
+    return;
+  }
+  if (!data) return;
+
+  const idx = (data.courses ?? []).findIndex(
+    (courseElement) => courseElement.course == course.id,
+  );
+
+  if (idx === -1) {
+    console.warn("course not found in student's courses:", course.id);
+    return;
+  }
+
+  data.courses[idx].pending = false;
+  console.log(data.courses);
+  await addStudentToClassroomPermanentGlobal(data);
+}
+async function addStudentToClassroomPermanentGlobal(student) {
+  const { data, error } = await supabase
+    .from("students")
+    .update({ courses: student.courses })
+    .eq("id", student.id);
+  if (error) {
+    console.error(error);
+  }
 }
 async function removeStudentFromClassroomLocal(course, studentId) {
   const { data, error } = await supabase
