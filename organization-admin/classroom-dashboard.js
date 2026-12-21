@@ -11963,13 +11963,19 @@ async function removeStudentFromClassroomLocal(course, studentId) {
       ),
       1,
     );
+    console.log(data.assignments);
+    data.assignments.forEach((assignment) => {
+      if (assignment.course == course.id) {
+        data.assignments.splice(data.assignments.indexOf(assignment), 1);
+      }
+    });
     removeStudentFromClassroomGlobal(data);
   }
 }
 async function removeStudentFromClassroomGlobal(student) {
   const { data, error } = await supabase
     .from("students")
-    .update({ courses: student.courses })
+    .update({ courses: student.courses, assignments: student.assignments })
     .eq("id", student.id);
   if (error) {
     console.error(error);
