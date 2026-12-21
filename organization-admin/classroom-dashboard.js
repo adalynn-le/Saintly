@@ -11851,6 +11851,7 @@ function showStudentDashboard(course) {
             ),
             1,
           );
+          removeStudentFromClassroomLocal(course, student.id);
           upsertStudentDataToCourses(course);
         });
     }
@@ -11868,4 +11869,32 @@ async function upsertStudentDataToCourses(course) {
     console.log(data);
   }
   showStudentDashboard(course);
+}
+async function removeStudentFromClassroomLocal(course, studentId) {
+  const { data, error } = await supabase
+    .from("students")
+    .select("*")
+    .eq("id", studentId)
+    .single();
+  if (error) {
+    console.error(error);
+  }
+  if (data) {
+    data.courses.splice(
+      data.courses.indexOf(
+        (courseElement) => courseElement.course_id == course.id,
+      ),
+      1,
+    );
+    removeStudentFromClassroomGlobal(data);
+  }
+}
+async function removeStudentFromClassroomGlobal(student) {
+  const { data, error } = await supabase
+    .from("students")
+    .update({ courses: student.courses })
+    .eq("id", student.id);
+  if (error) {
+    console.error(error);
+  }
 }

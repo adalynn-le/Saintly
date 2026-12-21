@@ -454,17 +454,25 @@ async function upsertStudentJoinData(course) {
   const {
     data: { session },
   } = await supabase.auth.getSession();
-  if (!session) return;
-
-  const userId = session.user.id;
-  let courseId = course.id;
-
-  const { error } = await supabase.rpc("add_course_to_user", {
-    user_id: userId,
-    course_id: courseId,
+  if (!session) return { ok: false, reason: "not signed in" };
+  console.log(course.id);
+  const { data, error } = await supabase.rpc("add_course_to_user_fixed", {
+    user_id: session.user.id,
+    course_id: course.id,
   });
 
   if (error) {
-    console.error(error);
+    console.error(
+      "add_course_to_user_fixed:",
+      error.code,
+      error.message,
+      error.details,
+      error.hint,
+    );
+    return { ok: false, error };
   }
+  if (data) {
+    console.log(data);
+  }
+  return { ok: true };
 }
