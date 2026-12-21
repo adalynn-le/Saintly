@@ -11708,6 +11708,7 @@ function shuffleQuestions(questions) {
 
   return shuffled;
 }
+
 async function upsertAssignmentData(course) {
   const { data, error } = await supabase
     .from("assignments")
@@ -11740,6 +11741,7 @@ async function upsertAssignmentData(course) {
       course.assignments.push(truncated);
     }
     upsertAssignmentDataToCourses(course);
+    upsertAssignmentDataToStudents(course, truncated);
   }
 }
 async function upsertAssignmentDataToCourses(course) {
@@ -11754,6 +11756,39 @@ async function upsertAssignmentDataToCourses(course) {
     console.log(data);
   }
   loadAssignmentsDisplay(getUpcomingAssignments(course.assignments));
+}
+async function upsertAssignmentDataToStudents(course, assignmentDataTruncated) {
+  console.log(course);
+  console.log(course.students);
+  course.students.forEach(async (student) => {
+    console.log("here");
+    if (student.pending !== true) {
+      console.log(student);
+      const { data, error } = await supabase
+        .from("students")
+        .select("*")
+        .eq("id", student.id)
+        .single();
+      if (error) {
+        console.error(error);
+      }
+      if (data) {
+        console.log(data);
+        assignmentDataTruncated.course = course.id;
+        data.assignments.push(assignmentDataTruncated);
+        upsertAssignmentDataToStudentsTwo(student.id, data.assignments);
+      }
+    }
+  });
+}
+async function upsertAssignmentDataToStudentsTwo(studentId, studentData) {
+  const { data, error } = await supabase
+    .from("students")
+    .update({ assignments: studentData })
+    .eq("id", studentId);
+  if (error) {
+    console.error(error);
+  }
 }
 function studentDashboard(id) {
   let course =
