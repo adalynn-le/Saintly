@@ -11806,7 +11806,7 @@ function showStudentDashboard(course) {
   document.getElementById("studentsDashboard").style.display = "block";
   if (course.students.some((student) => student.tags.includes("pending"))) {
     document.getElementById("studentsDashboard").innerHTML =
-      `<div style="display: flex; flex-direction: row; gap: 10">
+      `<button class="start-practice">Back</button><div style="display: flex; flex-direction: row; gap: 10">
       <span class="howworkcard" style="flex: 1">
         <h3 class="amc10subtitle ittyBitty">Students</h3>
           <div style="display: flex; flex-direction: column; gap: 25px;" id="studentsDisplayList"></div>
@@ -11817,11 +11817,17 @@ function showStudentDashboard(course) {
     </div>`;
   } else {
     document.getElementById("studentsDashboard").innerHTML =
-      `      <span class="howworkcard" style="flex: 1">
-        <h3 class="amc10subtilte ittyBitty">Students</h3>
+      `      <button class="start-practice">Back</button><span class="howworkcard" style="flex: 1">
+        <h3 class="amc10subtitle ittyBitty">Students</h3>
           <div style="display: flex; flex-direction: column; gap: 25px;" id="studentsDisplayList"></div>
       </span>`;
   }
+  document
+    .getElementById("studentsDashboard")
+    .querySelector(".start-practice")
+    .addEventListener("click", function () {
+      go("/classrooms/" + course.id);
+    });
   course.students.forEach((student) => {
     const studentCard = document.createElement("div");
     studentCard.style.cssText = `display: grid; grid-template-columns: repeat(15, 1fr); width: fit-content grid-template-rows: repeat(4, 1fr);column-gap: 20px; `;
