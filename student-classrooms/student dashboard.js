@@ -333,7 +333,10 @@ async function loadStudentDetails(userId) {
 
 let studentCourses = [];
 let assignments = [];
-const routes = [[/^\/$/, cardsView]];
+const routes = [
+  [/^\/$/, cardsView],
+  [/^\/classrooms\/([\w-]+)$/, analyticsView],
+];
 function cardsView() {
   showView("cards");
   ready.then(loadClassroomCards);
@@ -341,6 +344,8 @@ function cardsView() {
 function showView(name) {
   document.getElementById("cardsView").style.display =
     name === "cards" ? "block" : "none";
+  document.getElementById("classroomView").style.display =
+    name === "classroom" ? "block" : "none";
 }
 async function loadClassroomInformation() {
   const { data, error } = await supabase.from("classrooms").select();
@@ -395,4 +400,36 @@ function loadClassroomCards() {
       });
     }
   });
+}
+function analyticsView(id) {
+  showView("classroom");
+  console.log(id);
+  console.log(courses);
+
+  let course =
+    courses[
+      courses.findIndex(
+        (courseElement) => Number(courseElement.id) === Number(id),
+      )
+    ];
+  document.getElementById("courseTitle").innerHTML = course.title;
+  course.tags.forEach((tag) => {
+    const tagSpan = document.createElement("span");
+    tagSpan.classList = "saintly-tag";
+    tagSpan.innerHTML = tag;
+    document.getElementById("courseTagsContainer").appendChild(tagSpan);
+  });
+  document.getElementById("courseDescription").innerHTML = course.description;
+}
+function go(path) {
+  history.pushState({}, "", "#" + path);
+  render();
+}
+function render() {
+  const path = location.hash.slice(1) || "/";
+  for (const [re, view] of routes) {
+    const m = path.match(re);
+    if (m) return view(...m.slice(1));
+  }
+  cardsView();
 }
