@@ -1,4 +1,6 @@
 const toggleBrightness = document.getElementById("brightness");
+let resolveReady;
+const ready = new Promise((r) => (resolveReady = r));
 let colorMode = "light";
 let colorModeTrue = localStorage.getItem("colorMode");
 if (colorModeTrue !== false) {
@@ -168,7 +170,6 @@ loginBtn.addEventListener("click", async () => {
   document.getElementById("accountPannel").style.display = "none";
   document.getElementById("overlay").style.display = "none";
   accountTrue = false;
-  await loadUserStats(data.user.id);
   loginBtn.disabled = false;
 });
 const logoutBtn = document.getElementById("btn-logout");
@@ -354,6 +355,7 @@ async function loadClassroomInformation() {
   }
   courses = data;
   loadClassroomCards();
+  render();
 }
 function loadClassroomCards() {
   document.getElementById("classroomsCardsContainer").innerHTML = "";
@@ -413,6 +415,7 @@ function analyticsView(id) {
       )
     ];
   document.getElementById("courseTitle").innerHTML = course.title;
+  document.getElementById("courseTagsContainer").innerHTML = "";
   course.tags.forEach((tag) => {
     const tagSpan = document.createElement("span");
     tagSpan.classList = "saintly-tag";
@@ -420,6 +423,16 @@ function analyticsView(id) {
     document.getElementById("courseTagsContainer").appendChild(tagSpan);
   });
   document.getElementById("courseDescription").innerHTML = course.description;
+  showCourseAssignments(getUpcomingAssignments(course.assignments));
+  document.getElementById("toggleUpcoming").onclick = function () {
+    if (this.innerHTML == "Show All Assignments") {
+      this.innerHTML = "Show Upcoming Assignments";
+      showCourseAssignments(course.assignments);
+    } else {
+      this.innerHTML = "Show All Assignments";
+      showCourseAssignments(getUpcomingAssignments(course.assignments));
+    }
+  };
 }
 function go(path) {
   history.pushState({}, "", "#" + path);
@@ -432,4 +445,79 @@ function render() {
     if (m) return view(...m.slice(1));
   }
   cardsView();
+}
+render();
+addEventListener("popstate", render);
+addEventListener("hashchange", render);
+function getUpcomingAssignments(assignments) {
+  let upcomingAssignments = [];
+  assignments.forEach((assignment) => {
+    if (assignment.dueDate > new Date().toISOString().slice(0, 10)) {
+      upcomingAssignments.push(assignment);
+    }
+  });
+  return upcomingAssignments;
+}
+function showCourseAssignments(assignments) {
+  document.getElementById("assignmentsColumnDisplay").innerHTML = "";
+
+  const dashboardAssignmentTitles = document.createElement("span");
+  dashboardAssignmentTitles.style.cssText = `grid-column: 1/8;
+display: flex;
+                    flex-direction: column;
+                    gap: 2.5px;
+                    align-content: left;
+`;
+  const dashboardAssignmentCompletion = document.createElement("span");
+  dashboardAssignmentCompletion.style.cssText = `grid-column: 8/10;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2.5px;
+                    align-content: left;
+
+`;
+  const dashboardAssignmentDate = document.createElement("span");
+  dashboardAssignmentDate.style.cssText = `grid-column: 10/11;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2.5px;
+                    align-content: left;
+`;
+  document
+    .getElementById("assignmentsColumnDisplay")
+    .appendChild(dashboardAssignmentTitles);
+  document
+    .getElementById("assignmentsColumnDisplay")
+    .appendChild(dashboardAssignmentCompletion);
+  document
+    .getElementById("assignmentsColumnDisplay")
+    .appendChild(dashboardAssignmentDate);
+
+  assignments.forEach((assignment) => {
+    const assignmentTitle = document.createElement("par");
+    assignmentTitle.classList = "par";
+    assignmentTitle.innerHTML = `${assignment.title}`;
+    dashboardAssignmentTitles.appendChild(assignmentTitle);
+    const assignmentCompletion = document.createElement("par");
+    assignmentCompletion.classList = "par";
+    assignmentCompletion.innerHTML = `${assignment.completion * 100}%`;
+    dashboardAssignmentCompletion.appendChild(assignmentCompletion);
+    const assignmentDate = document.createElement("par");
+    assignmentDate.classList = "par";
+    assignmentDate.innerHTML = `${formatDate(assignment.dueDate)}`;
+    dashboardAssignmentDate.appendChild(assignmentDate);
+  });
+  if (assignments.length == 0) {
+    document.getElementById("assignmentsColumnDisplay").innerHTML =
+      `<p class="par" style="grid-column: 1/10; text-align: center;margin-top: 50px; color: var(--text-variant-light); font-size: 30px">No Upcoming Assignments`;
+  }
+}
+function formatDate(date) {
+  const dateObj = new Date(`${date}T00:00:00`);
+  const formattedDate = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(dateObj);
+  return formattedDate;
 }
