@@ -57,7 +57,6 @@ toggleBrightness.addEventListener("click", function () {
     toggleBrightness.textContent = "sunny";
     localStorage.setItem("colorMode", colorMode);
   }
-  console.log(localStorage.getItem("colorMode"));
 });
 const helpPannel = document.getElementById("helpPannel");
 const { createClient } = window.supabase;
@@ -328,6 +327,7 @@ async function loadStudentDetails(userId) {
   if (data) {
     studentCourses = data.courses;
     assignments = data.assignments;
+    console.log(assignments);
   }
   loadClassroomInformation();
 }
@@ -337,6 +337,7 @@ let assignments = [];
 const routes = [
   [/^\/$/, cardsView],
   [/^\/classrooms\/([\w-]+)$/, analyticsView],
+  [/^\/assignment\/([\w-]+)$/, assignmentsView],
 ];
 function cardsView() {
   showView("cards");
@@ -347,6 +348,8 @@ function showView(name) {
     name === "cards" ? "block" : "none";
   document.getElementById("classroomView").style.display =
     name === "classroom" ? "block" : "none";
+  document.getElementById("assignmentsView").style.display =
+    name === "assignment" ? "block" : "none";
 }
 async function loadClassroomInformation() {
   const { data, error } = await supabase.from("classrooms").select();
@@ -355,7 +358,7 @@ async function loadClassroomInformation() {
   }
   courses = data;
   loadClassroomCards();
-  render();
+  loadAssignmentInformation();
 }
 function loadClassroomCards() {
   document.getElementById("classroomsCardsContainer").innerHTML = "";
@@ -387,13 +390,11 @@ function loadClassroomCards() {
       card.addEventListener("click", function () {
         go("/classrooms/" + course.id);
       });
-      console.log(assignments);
       assignments.forEach((assignment) => {
         if (
           assignment.dueDate > new Date().toISOString().slice(0, 10) &&
           Number(assignment.course) == Number(studentCourseElement.course)
         ) {
-          console.log("valid assignment");
           const assignmentDisplay = document.createElement("div");
           const [year, month, day] = assignment.dueDate.split("-");
           assignmentDisplay.innerHTML = `Upcoming: "${assignment.title}" due ${month}/${day}/${year}`;
@@ -405,9 +406,6 @@ function loadClassroomCards() {
 }
 function analyticsView(id) {
   showView("classroom");
-  console.log(id);
-  console.log(courses);
-
   let course =
     courses[
       courses.findIndex(
@@ -423,14 +421,14 @@ function analyticsView(id) {
     document.getElementById("courseTagsContainer").appendChild(tagSpan);
   });
   document.getElementById("courseDescription").innerHTML = course.description;
-  showCourseAssignments(getUpcomingAssignments(course.assignments));
+  showCourseAssignments(getUpcomingAssignments(assignments));
   document.getElementById("toggleUpcoming").onclick = function () {
     if (this.innerHTML == "Show All Assignments") {
       this.innerHTML = "Show Upcoming Assignments";
-      showCourseAssignments(course.assignments);
+      showCourseAssignments(assignments);
     } else {
       this.innerHTML = "Show All Assignments";
-      showCourseAssignments(getUpcomingAssignments(course.assignments));
+      showCourseAssignments(getUpcomingAssignments(assignments));
     }
   };
 }
@@ -506,6 +504,12 @@ display: flex;
     assignmentDate.classList = "par";
     assignmentDate.innerHTML = `${formatDate(assignment.dueDate)}`;
     dashboardAssignmentDate.appendChild(assignmentDate);
+    assignmentTitle.style.textDecoration = "underline";
+    assignmentTitle.style.cursor = "pointer";
+    assignmentTitle.addEventListener("click", function () {
+      go("/assignment/" + assignment.id);
+      showView("assignment");
+    });
   });
   if (assignments.length == 0) {
     document.getElementById("assignmentsColumnDisplay").innerHTML =
@@ -520,4 +524,43 @@ function formatDate(date) {
     day: "2-digit",
   }).format(dateObj);
   return formattedDate;
+}
+async function loadAssignmentInformation() {
+  const { data, error } = await supabase.from("assignments").select();
+  if (error) {
+    console.error(error);
+  }
+  assignmentsTotal = data;
+}
+let assignmentsTotal = [];
+async function assignmentsView(id) {
+  await loadAssignmentInformation();
+  console.log("showing assignments view");
+  showView("assignment");
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (!session) return;
+
+  const userId = session.user.id;
+  await loadStudentDetails(userId);
+  console.log("assignments", assignmentsTotal);
+  const assignment =
+    assignmentsTotal[
+      assignmentsTotal.findIndex(
+        (assignmentElement) => Number(assignmentElement.id) === Number(id),
+      )
+    ];
+  console.log("assignment", assignment);
+  document.getElementById("assignmentTitle").innerHTML = assignment.title;
+  if (assignment.description) {
+    document.getElementById("assignmentDescription").innerHTML =
+      assignment.description;
+  } else {
+    document.getElementById("assignmentDescription").innerHTML = "";
+  }
+  if (assignment.format == "Article") {
+    document.getElementById("assignmentArticleText").innerHTML =
+      assignment.article_text;
+  }
 }
