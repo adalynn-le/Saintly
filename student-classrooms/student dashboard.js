@@ -562,5 +562,55 @@ async function assignmentsView(id) {
   if (assignment.format == "Article") {
     document.getElementById("assignmentArticleText").innerHTML =
       assignment.article_text;
+  } else {
+    document.getElementById("assignmentArticleText").innerHTML = "";
+  }
+  if (assignment.questions && assignment.questions.length > 0) {
+    let questionsOrdered = [];
+    if (assignment.shuffle_questions !== false) {
+      questionsOrdered = shuffleArray(assignment.questions);
+    } else {
+      questionOrdered = assignment.questions;
+    }
+    loadQuestionAssignment(questionOrdered[0], 1);
   }
 }
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+function loadQuestionAssigment(question, index) {
+  document.getElementById("assignmentQuestionTitle").innerHTML = question.title;
+  document.getElementById("assignmentQuestionMCQ").innerHTML = "";
+  document.getElementById("assignmentQuestionParagraphText").innerHTML =
+    question.text;
+  if (question.type === "mc") {
+    document.getElementById("assignmentQuestionFRQ").style.display = "none";
+    question.choices.forEach((choice) => {
+      const choiceButton = document.createElement("button");
+      choiceButton.classList = "start-practice";
+      choiceButton.innerHTML = choice;
+      choiceButton.addEventListener("click", function () {
+        checkAnswer(choice, question, index);
+      });
+      if (window.MathJax) {
+        MathJax.typesetPromise([choice]).catch(() => {});
+      }
+    });
+  } else {
+    document.getElementById("assignmentQuestionFRQ").style.display = "block";
+    document.getElementById("assignmentQuestionInput").value = "";
+    document
+      .getElementById("assignmentQuestionSubmit")
+      .addEventListener("click", function () {
+        checkAnswer(
+          document.getElementById("assignmentQuestionInput"),
+          question,
+          index,
+        );
+      });
+  }
+}
+function checkAnswer(answer, question, index) {}
